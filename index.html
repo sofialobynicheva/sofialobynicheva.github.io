@@ -7,7 +7,7 @@
 <meta name="description" content="Engineering student at Texas A&M. Robots, cars, electronics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* ───────── TOKENS: black, white, three greys. No accent color. ───────── */
 :root {
@@ -21,7 +21,8 @@
   --ink-3:  #6b6b6b;
   --nav-h:  64px;
   --pad:    clamp(1.25rem, 4vw, 3rem);
-  --f:      'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --f:      'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+  --fh:     'Michroma', 'Space Mono', ui-sans-serif, sans-serif;
 }
 
 /* ───────── RESET ───────── */
@@ -33,15 +34,16 @@ body {
   font: 400 14px/1.65 var(--f);
   -webkit-font-smoothing: antialiased;
 }
-html.modal-open { overflow: hidden; }
+html.lb-open { overflow: hidden; }
 ::selection { background: var(--ink); color: var(--bg); }
 a { color: inherit; text-decoration: none; }
 img, video { max-width: 100%; display: block; }
 button { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; cursor: pointer; }
 section { scroll-margin-top: var(--nav-h); }
+[hidden] { display: none !important; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
-.lbl { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.lbl { font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
 
 /* outlined button, SpaceX style */
 .btn {
@@ -63,7 +65,9 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
 .nav-links { display: flex; gap: 1.75rem; list-style: none; }
 .nav-links a { color: var(--ink-2); transition: color .2s; }
 .nav-links a:hover { color: var(--ink); }
-@media (max-width: 560px) { .nav-links { gap: 1.1rem; } .nav-brand { letter-spacing: .08em; } }
+.nav-brand { font-family: var(--fh); letter-spacing: .08em; }
+@media (max-width: 560px) { .nav-links { gap: .9rem; font-size: 10px; letter-spacing: .1em; } .nav-brand { font-size: 10px; letter-spacing: .02em; white-space: nowrap; } }
+@media (max-width: 370px) { .nav-brand { font-size: 9px; } .nav-links { gap: .7rem; } }
 
 /* ───────── HERO ───────── */
 .hero { position: relative; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -77,8 +81,8 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
   padding-top: calc(var(--nav-h) + 3rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
 }
 .hero h1 {
-  font-weight: 500; font-size: clamp(2.4rem, 7vw, 5.25rem); line-height: 1;
-  letter-spacing: -.02em; text-transform: uppercase;
+  font-family: var(--fh); font-weight: 400; font-size: clamp(1.6rem, 6.4vw, 4.75rem); line-height: 1.1;
+  letter-spacing: 0; text-transform: uppercase;
 }
 .hero p { max-width: 40ch; color: var(--ink-2); }
 .hero .btn { align-self: flex-start; pointer-events: auto; margin-top: .5rem; }
@@ -89,7 +93,7 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem;
   padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line);
 }
-.s-title { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.s-title { font-family: var(--fh); font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
 
 /* ───────── FILTERS ───────── */
 .filters { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
@@ -97,98 +101,85 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
 .filters button:hover { color: var(--ink-2); }
 .filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
-/* ───────── PROJECT GRID (Anduril-style tiles) ───────── */
-.grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: clamp(220px, 23vw, 300px); grid-auto-flow: dense; gap: .75rem;
+/* ───────── PROJECTS: one full-width section each, no boxes ───────── */
+.proj {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start;
+  padding: clamp(3rem, 7vw, 5rem) 0;
+  border-top: 1px solid var(--line);
 }
-.tile.wide { grid-column: span 2; }
-.tile.tall { grid-row: span 2; }
-.grid.filtered .tile.wide, .grid.filtered .tile.tall { grid-column: auto; grid-row: auto; }
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 36vw, 280px); } }
-@media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; grid-auto-rows: 260px; }
-  .tile.wide { grid-column: auto; }
-  .tile.tall { grid-row: auto; }
+.proj.is-first { border-top: 0; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.proj.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.proj.flip .p-media { order: 2; }
+.p-media { display: grid; gap: .5rem; min-width: 0; }
+.g-item { display: block; position: relative; width: 100%; overflow: hidden; background: var(--tile); cursor: zoom-in; }
+.g-item img, .g-item video { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.p-lead { aspect-ratio: 3 / 2; }
+.p-lead:hover img { opacity: .88; }
+.p-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: .5rem; }
+.p-thumbs .g-item { aspect-ratio: 1; }
+.p-thumbs .g-item img, .p-thumbs .g-item video { opacity: .7; }
+.p-thumbs .g-item:hover img, .p-thumbs .g-item:hover video,
+.p-thumbs .g-item:focus-visible img, .p-thumbs .g-item:focus-visible video { opacity: 1; }
+.g-item[data-cap]::after {
+  content: attr(data-cap); position: absolute; left: .4rem; bottom: .35rem;
+  font-size: 9px; letter-spacing: .12em; color: var(--ink-2); background: rgba(0,0,0,.75); padding: .05rem .35rem;
 }
-.tile { position: relative; overflow: hidden; cursor: pointer; background: var(--tile); }
-.tile-media { position: absolute; inset: 0; }
-.tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.6,.2,1), opacity .3s; }
-.tile:hover .tile-media img { transform: scale(1.03); }
-.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0) 55%); pointer-events: none; }
-.tile-cap { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; z-index: 1; display: grid; gap: .35rem; }
-.tile-meta { color: var(--ink-2); }
-.tile-title { font-size: clamp(16px, 1.6vw, 19px); font-weight: 500; line-height: 1.25; text-transform: uppercase; letter-spacing: .01em; }
-.tile.wip .tile-media img { opacity: .45; }
-.ph { position: absolute; inset: 1.25rem 1.25rem 5.5rem; border: 1px solid var(--line-2); display: grid; place-items: center; color: var(--ink-3); }
-@media (prefers-reduced-motion: reduce) { .tile-media img { transition: none; } .tile:hover .tile-media img { transform: none; } }
+.p-lead[data-cap]::after { left: .75rem; bottom: .75rem; font-size: 10px; }
+.p-meta { color: var(--ink-3); margin-bottom: .9rem; }
+.p-title { font-family: var(--fh); font-weight: 400; font-size: clamp(1.05rem, 1.9vw, 1.4rem); line-height: 1.4; text-transform: uppercase; margin-bottom: 1.25rem; text-wrap: balance; }
+.p-copy p { color: var(--ink-2); font-size: 13px; line-height: 1.8; max-width: 62ch; }
+.p-copy p + p { margin-top: 1rem; }
+.p-tags { margin-top: 1.5rem; color: var(--ink-3); line-height: 2; }
+.p-tags .tag + .tag::before { content: "·"; margin: 0 .6rem; color: var(--line-2); }
+.p-links { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .proj, .proj.flip { grid-template-columns: 1fr; gap: 1.5rem; }
+  .proj.flip .p-media { order: 0; }
+  .p-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+}
 
-/* ───────── MODAL ───────── */
+/* in progress: compact list after the finished projects */
+.wip { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.wip-head { color: var(--ink-3); margin-bottom: 1.5rem; }
+.wip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 4.5rem); }
+.wip-item .p-meta { margin-bottom: .5rem; }
+.wip-item .p-title { font-size: 1rem; margin-bottom: .6rem; }
+.wip-item p.note { color: var(--ink-2); font-size: 13px; }
+.wip-item .p-thumbs { margin-top: 1rem; grid-template-columns: repeat(4, minmax(0, 72px)); }
+@media (max-width: 760px) { .wip-list { grid-template-columns: 1fr; } }
+
+/* ───────── LIGHTBOX ───────── */
 dialog {
-  margin: auto;
-  width: min(1180px, calc(100vw - 2rem));
-  max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
-  padding: 0; overflow: hidden;
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%;
   background: var(--bg); color: var(--ink);
-  border: 1px solid var(--line-2);
 }
-dialog::backdrop { background: rgba(0, 0, 0, .86); }
+dialog::backdrop { background: transparent; }
 dialog[open] { animation: fade .2s ease; }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
-.m-close {
-  position: absolute; top: .75rem; right: .75rem; z-index: 6;
-  width: 36px; height: 36px; display: grid; place-items: center;
-  background: var(--bg); border: 1px solid var(--line-2);
+.lb-stage { position: absolute; inset: 3.75rem 4.5rem; display: grid; place-items: center; }
+.lb-stage img, .lb-stage video { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.lb-btn {
+  position: absolute; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center;
+  color: var(--ink-2); transition: color .2s;
 }
-.m-close:hover { border-color: var(--ink); }
-.m-grid {
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  height: min(740px, calc(100vh - 2rem)); height: min(740px, calc(100dvh - 2rem));
+.lb-btn:hover { color: var(--ink); }
+.lb-close { top: calc(.75rem + env(safe-area-inset-top, 0px)); right: .75rem; }
+.lb-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: .75rem; top: 50%; transform: translateY(-50%); }
+.lb-bar {
+  position: absolute; left: 1.25rem; right: 4rem; top: calc(1.2rem + env(safe-area-inset-top, 0px));
+  display: flex; gap: 1.25rem; color: var(--ink-3); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.m-media { position: relative; background: #050505; min-height: 0; border-right: 1px solid var(--line); }
-.m-slides {
-  position: absolute; inset: 0;
-  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-}
-.m-slides::-webkit-scrollbar { display: none; }
-.m-slides .slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; display: grid; place-items: center; }
-.m-slides img, .m-slides video { width: 100%; height: 100%; object-fit: contain; }
-.m-slides .slide[data-cap]::after {
-  content: attr(data-cap); position: absolute; top: .9rem; left: .9rem;
-  font-size: 11px; font-weight: 500; letter-spacing: .14em; color: var(--ink-2);
-  background: rgba(0,0,0,.7); padding: .2rem .5rem;
-}
-.m-slides .ph { position: static; width: 100%; height: 100%; border: 0; }
-.m-arrow {
-  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-  width: 38px; height: 38px; display: grid; place-items: center;
-  background: rgba(0, 0, 0, .7); border: 1px solid var(--line-2);
-}
-.m-arrow:hover { border-color: var(--ink); }
-.m-arrow.prev { left: .75rem; }
-.m-arrow.next { right: .75rem; }
-.m-count {
-  position: absolute; left: .9rem; bottom: .9rem; z-index: 3;
-  color: var(--ink-2); background: rgba(0,0,0,.7); padding: .2rem .5rem;
-  font-variant-numeric: tabular-nums;
-}
-.m-media.single .m-arrow, .m-media.single .m-count { display: none; }
-.m-info { overflow-y: auto; padding: 2.25rem 2rem 2rem; display: flex; flex-direction: column; }
-.m-meta { color: var(--ink-3); margin-bottom: .9rem; padding-right: 2.75rem; }
-.m-title { font-size: 20px; font-weight: 500; line-height: 1.3; text-transform: uppercase; letter-spacing: .01em; margin-bottom: 1.5rem; padding-right: 2.75rem; text-wrap: balance; }
-.m-copy p { color: var(--ink-2); font-size: 13px; line-height: 1.8; max-width: 62ch; }
-.m-copy p + p { margin-top: 1rem; }
-.m-tags { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-3); line-height: 2; }
-.m-tags:empty { display: none; }
-.m-tags .tag + .tag::before { content: "·"; margin: 0 .6rem; color: var(--line-2); }
-.m-links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
-.m-links:empty { display: none; }
-@media (max-width: 860px) {
-  dialog { overflow-y: auto; }
-  .m-grid { grid-template-columns: 1fr; height: auto; }
-  .m-media { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 1px solid var(--line); }
-  .m-info { overflow: visible; padding: 1.5rem 1.25rem 2rem; }
+dialog.single .lb-prev, dialog.single .lb-next, dialog.single .lb-count { display: none; }
+@media (max-width: 760px) {
+  .lb-stage { inset: 3.75rem .5rem 4.5rem; }
+  .lb-prev, .lb-next { top: auto; transform: none; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); }
+  .lb-prev { left: calc(50% - 52px); }
+  .lb-next { right: calc(50% - 52px); }
 }
 
 /* ───────── ABOUT ───────── */
@@ -214,9 +205,16 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
 .f-links a { color: var(--ink-2); transition: color .2s; }
 .f-links a:hover { color: var(--ink); }
 
-/* no selection highlight while clicking through tiles and photos */
-.tile, .m-media, .m-arrow { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.tile img, .m-slides img, .m-slides video { -webkit-user-drag: none; }
+/* ───────── CONTACT ───────── */
+.contact { max-width: 640px; padding-left: 0; }
+.contact dd { overflow-wrap: break-word; min-width: 0; }
+@media (max-width: 760px) { .contact div { grid-template-columns: 5.5rem 1fr; } }
+.contact a { color: var(--ink-2); transition: color .2s; }
+.contact a:hover { color: var(--ink); }
+
+/* no selection highlight while clicking through photos */
+.g-item, .lb-btn { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.g-item img, .lb-stage img, .lb-stage video { -webkit-user-drag: none; }
 </style>
 </head>
 <body>
@@ -259,171 +257,190 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   </div>
 
   <!--
-    HOW TO ADD A PROJECT: copy any <article class="tile"> below and edit it.
-      data-cat     : one or more of robotics / electrical / automotive / product (space-separated)
-      class        : add "wide" (2 columns), "tall" (2 rows) or "wip" (in progress, dims the photo)
-      .tile-meta   : categories and year, or "In progress"
-      cover photo  : the <img> inside .tile-media  (no photo yet? use <div class="ph lbl">No photos yet</div>)
-      popup        : everything inside <div class="detail" hidden>
-                       one .slide per photo/video (add data-cap="CAD" on CAD renders)
-                       .d-copy for text, .d-tags for <span class="tag">s, .d-links for buttons
+    HOW TO ADD A PROJECT: copy any <article class="proj"> below and edit it.
+      data-cat   : one or more of robotics / electrical / automotive / product (space-separated)
+      .p-lead    : the large lead photo (add data-cap="CAD" on CAD renders)
+      .p-thumbs  : the other photos/videos, one <button class="g-item"> each. Click enlarges.
+      .p-meta    : category · year
+      .p-copy, .p-tags, .p-links : text, tags, buttons. All shown on the page.
+    In-progress projects go in the .wip-list at the end as <article class="wip-item">.
+    When one is finished, move it up as a full .proj section.
+    Image left/right alternation is set by the script, so order is all you need to manage.
   -->
-  <div class="grid" id="grid">
+  <div id="list">
 
     <!-- Motion Tracking Spotlight -->
-    <article class="tile wide" data-cat="robotics electrical" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/spotlight/assembly-cad.jpg" alt="Motion tracking spotlight assembly" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Robotics · Electrical · 2025</span><h3 class="tile-title">Motion Tracking Spotlight</h3></div>
-      <div class="detail" hidden>
-        <div class="slide" data-cap="CAD"><img src="img/spotlight/assembly-cad.jpg" alt="Motion tracking spotlight assembly"></div>
-        <div class="slide"><img src="img/spotlight/housing.jpeg" alt="Spotlight housing from another angle" loading="lazy"></div>
-        <div class="slide"><img src="img/spotlight/overview.jpeg" alt="Spotlight mounted" loading="lazy"></div>
-        <div class="slide"><img src="img/spotlight/top.jpg" alt="Top view showing the gimbal" loading="lazy"></div>
-        <div class="slide"><video src="img/spotlight/demo.mp4" autoplay muted loop playsinline></video></div>
-        <div class="slide"><img src="img/spotlight/electronics.jpeg" alt="Electronics and wiring inside the enclosure" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/spotlight/pir-bracket-cad.png" alt="PIR sensor bracket model" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/spotlight/pir-enclosure-cad.png" alt="PIR sensor enclosure with threaded dome cap" loading="lazy"></div>
-        <div class="d-copy">
+    <article class="proj" data-cat="robotics electrical">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/spotlight/assembly-cad.jpg" alt="Motion tracking spotlight assembly"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/spotlight/housing.jpeg" alt="Spotlight housing from another angle" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/spotlight/overview.jpeg" alt="Spotlight mounted" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/spotlight/top.jpg" alt="Top view showing the gimbal" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="VIDEO"><video src="img/spotlight/demo.mp4#t=0.5" muted playsinline preload="metadata" aria-label="Spotlight tracking demo"></video></button>
+          <button type="button" class="g-item"><img src="img/spotlight/electronics.jpeg" alt="Electronics and wiring inside the enclosure" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-bracket-cad.png" alt="PIR sensor bracket model" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-enclosure-cad.png" alt="PIR sensor enclosure with threaded dome cap" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Robotics · Electrical · 2025</p>
+        <h3 class="p-title">Motion Tracking Spotlight</h3>
+        <div class="p-copy">
           <p>A ring of HC-SR501 PIR sensors covers nearly every direction. When one trips, a Raspberry Pi Zero 2 WH works out which way it faces and sends I2C commands to a 16-channel PWM driver, which swings a 2-axis servo gimbal toward it.</p>
           <p>The PWM driver handles servo timing, so the Pi's GPIO stays free and the OS scheduler doesn't add jitter. The lamp switches through an optocoupler-isolated relay to keep inductive kickback away from the Pi. 12V in, stepped down to 5V by an XL4015 buck converter for the Pi and servos.</p>
           <p>Enclosure, sensor mounts and gimbal brackets are modeled in Fusion 360 and printed. It's a ceiling mount for now. The original plan was a tree, covering an outdoor perimeter.</p>
           <p>Still open: the PIRs drift with outdoor temperature swings and false-trigger, and there's no weatherproof way to power it without running a wire.</p>
         </div>
-        <div class="d-tags"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Servo control</span><span class="tag">Fusion 360</span><span class="tag">Enclosure design</span></div>
-        <div class="d-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/motion-tracking-sentry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Servo control</span><span class="tag">Fusion 360</span><span class="tag">Enclosure design</span></p>
+        <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/motion-tracking-sentry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
     <!-- Duramax Fuel Leak Diverter -->
-    <article class="tile" data-cat="automotive" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/fuel-diverter/installed.jpeg" alt="Diverter installed on the truck" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Automotive · 2025</span><h3 class="tile-title">Duramax Fuel Leak Diverter</h3></div>
-      <div class="detail" hidden>
-        <div class="slide"><img src="img/fuel-diverter/installed.jpeg" alt="Diverter installed on the truck" loading="lazy"></div>
-        <div class="slide"><img src="img/fuel-diverter/leak.jpeg" alt="Fill hose leak before the fix" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/fuel-diverter/render-cad.jpg" alt="Diverter render" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/fuel-diverter/diverter-cad.png" alt="Diverter Fusion 360 model" loading="lazy"></div>
-        <div class="d-copy">
+    <article class="proj" data-cat="automotive">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/fuel-diverter/installed.jpeg" alt="Diverter installed on the truck" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/fuel-diverter/leak.jpeg" alt="Fill hose leak before the fix" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/fuel-diverter/render-cad.jpg" alt="Diverter render" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/fuel-diverter/diverter-cad.png" alt="Diverter Fusion 360 model" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Automotive · 2025</p>
+        <h3 class="p-title">Duramax Fuel Leak Diverter</h3>
+        <div class="p-copy">
           <p>The 3.0L Duramax has a known fill hose leak that drips fuel onto the suspension and wears it out early. GM covered it in a technical service bulletin but never released a part.</p>
           <p>This diverter catches the drip and routes it past the suspension to the ground.</p>
         </div>
-        <div class="d-tags"><span class="tag">Fusion 360</span><span class="tag">Parametric modeling</span><span class="tag">Reverse engineering</span></div>
-        <div class="d-links"></div>
+        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Parametric modeling</span><span class="tag">Reverse engineering</span></p>
       </div>
     </article>
 
     <!-- Solar Sentry -->
-    <article class="tile tall" data-cat="electrical" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/solar/battery.jpg" alt="100Ah LiFePO4 battery with wiring" style="object-position: center 70%;" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Electrical · 2025</span><h3 class="tile-title">Solar Sentry</h3></div>
-      <div class="detail" hidden>
-        <div class="slide"><img src="img/solar/street-after.jpg" alt="The street lit at night" loading="lazy"></div>
-        <div class="slide"><img src="img/solar/street-before.jpg" alt="The street before the lights" loading="lazy"></div>
-        <div class="slide"><img src="img/solar/battery.jpg" alt="100Ah LiFePO4 battery with wiring" loading="lazy"></div>
-        <div class="slide"><img src="img/solar/enclosure.jpg" alt="Weatherproof enclosure" loading="lazy"></div>
-        <div class="slide"><img src="img/solar/controller.jpg" alt="Charge controller" loading="lazy"></div>
-        <div class="slide"><img src="img/solar/panels.jpg" alt="Three 100W panels" loading="lazy"></div>
-        <div class="slide"><img src="img/solar/lights.jpg" alt="LED lights installed" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/solar/enclosure-assembly-cad.png" alt="Enclosure cooling assembly" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/solar/vent-housing-cad.png" alt="Dual-fan vent housing" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/solar/vent-pipe-cad.png" alt="45 degree vent pipe" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/solar/fan-bracket-cad.png" alt="Angled fan bracket" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/solar/controller-base-cad.png" alt="Raised controller base" loading="lazy"></div>
-        <div class="d-copy">
+    <article class="proj" data-cat="electrical">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/solar/street-after.jpg" alt="The street lit at night" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/solar/street-before.jpg" alt="The street before the lights" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/battery.jpg" alt="100Ah LiFePO4 battery with wiring" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/enclosure.jpg" alt="Weatherproof enclosure" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/controller.jpg" alt="Charge controller" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/panels.jpg" alt="Three 100W panels" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/lights.jpg" alt="LED lights installed" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/enclosure-assembly-cad.png" alt="Enclosure cooling assembly" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/vent-housing-cad.png" alt="Dual-fan vent housing" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/vent-pipe-cad.png" alt="45 degree vent pipe" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/fan-bracket-cad.png" alt="Angled fan bracket" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/controller-base-cad.png" alt="Raised controller base" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Electrical · 2025</p>
+        <h3 class="p-title">Solar Sentry</h3>
+        <div class="p-copy">
           <p>Off-grid 12V lighting for the street. Three 100W panels charge a 100Ah LiFePO4 battery through a charge controller. A 10AWG feeder covers the long run from the backyard to keep voltage drop down, then 14AWG landscape wire and Wago 221 connectors split it out to the lights, so any section can be isolated.</p>
           <p>Two modes. Two 18W lights and one 36W light run dusk to dawn, 72W total. A separate 36W flood bar stays off until it sees motion, then runs for about 30 seconds. The battery is full by 2 PM in Texas sun and holds about 2.5 nights when it's overcast.</p>
           <p>About $620 all in. Trenching 120V AC out to the street would have been $2,000 or more.</p>
           <p>The enclosure sits in direct sun, so it has its own cooling: a dual-fan vent housing, a 45° vent pipe with ring gaskets, an angled fan bracket and a raised controller base for airflow underneath. All printed in PETG for heat. The fans only run above 90°F so they don't drain the battery they're cooling.</p>
         </div>
-        <div class="d-tags"><span class="tag">12V DC</span><span class="tag">LiFePO4</span><span class="tag">Off-grid</span><span class="tag">Fusion 360</span><span class="tag">Thermal design</span><span class="tag">PETG</span></div>
-        <div class="d-links"><a class="btn lbl" href="https://docs.google.com/document/d/e/2PACX-1vSfy5GZDMHXy5edRup2MUSpb0m64ijIj2VoTAkH6L70IK3DSi_-fCkKyAo12rXHs16S7A8Qk8e4jiSx/pub" target="_blank" rel="noopener">Bill of materials <span aria-hidden="true">↗</span></a></div>
+        <p class="p-tags lbl"><span class="tag">12V DC</span><span class="tag">LiFePO4</span><span class="tag">Off-grid</span><span class="tag">Fusion 360</span><span class="tag">Thermal design</span><span class="tag">PETG</span></p>
+        <div class="p-links"><a class="btn lbl" href="https://docs.google.com/document/d/e/2PACX-1vSfy5GZDMHXy5edRup2MUSpb0m64ijIj2VoTAkH6L70IK3DSi_-fCkKyAo12rXHs16S7A8Qk8e4jiSx/pub" target="_blank" rel="noopener">Bill of materials <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
     <!-- Smoke Bubble Wand (STEP file to come) -->
-    <article class="tile" data-cat="product" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/smoke-wand/photo-1.jpg" alt="Printed smoke bubble wand parts" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Product · 2026</span><h3 class="tile-title">Smoke Bubble Wand</h3></div>
-      <div class="detail" hidden>
-        <div class="slide"><img src="img/smoke-wand/photo-1.jpg" alt="Printed smoke bubble wand parts" loading="lazy"></div>
-        <div class="slide"><img src="img/smoke-wand/photo-2.jpg" alt="Printed parts, grip sleeve and button" loading="lazy"></div>
-        <div class="slide" data-cap="CAD"><img src="img/smoke-wand/parts-cad.png" alt="Smoke bubble wand parts laid out" loading="lazy"></div>
-        <div class="d-copy">
-          <p>Handheld wand that makes smoke-filled bubbles, built for a small bubble business.</p>
+    <article class="proj" data-cat="product">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/smoke-wand/photo-1.jpg" alt="Printed smoke bubble wand parts" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/smoke-wand/photo-2.jpg" alt="Printed parts, grip sleeve and button" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/smoke-wand/parts-cad.png" alt="Smoke bubble wand parts laid out" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Product · 2026</p>
+        <h3 class="p-title">Smoke Bubble Wand</h3>
+        <div class="p-copy">
+          <p>Handheld wand that makes smoke-filled bubbles, designed for a bubble artist.</p>
           <p>Threaded, multi-part assembly: two barrel sections that screw together, a sleeve with a threaded side port, a vented nozzle and a threaded plug. Comes apart for cleaning and refilling.</p>
         </div>
-        <div class="d-tags"><span class="tag">Fusion 360</span><span class="tag">Threaded assembly</span><span class="tag">3D printing</span><span class="tag">Product design</span></div>
-        <div class="d-links"></div>
+        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Threaded assembly</span><span class="tag">3D printing</span><span class="tag">Product design</span></p>
       </div>
     </article>
 
     <!-- MBRP Catback Exhaust -->
-    <article class="tile" data-cat="automotive" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/exhaust/tip.jpg" alt="Exhaust tip at the bumper cutout" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Automotive · 2026</span><h3 class="tile-title">MBRP Catback Exhaust</h3></div>
-      <div class="detail" hidden>
-        <div class="slide"><img src="img/exhaust/tip.jpg" alt="Exhaust tip at the bumper cutout" loading="lazy"></div>
-        <div class="slide"><img src="img/exhaust/side.jpg" alt="Exhaust from the right side" loading="lazy"></div>
-        <div class="slide"><img src="img/exhaust/underside.jpg" alt="Hangers and routing underneath" loading="lazy"></div>
-        <div class="d-copy">
+    <article class="proj" data-cat="automotive">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/exhaust/tip.jpg" alt="Exhaust tip at the bumper cutout" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/exhaust/side.jpg" alt="Exhaust from the right side" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/exhaust/underside.jpg" alt="Hangers and routing underneath" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Automotive · 2026</p>
+        <h3 class="p-title">MBRP Catback Exhaust</h3>
+        <div class="p-copy">
           <p>MBRP Race Series catback on my 2025 S650 EcoBoost Mustang. Most of the work was getting the car up safely: finding the right S650 jacking points so the floor pans don't get damaged, and supporting it well enough to work underneath.</p>
           <p>Unbolted the stock system from the cat back, fit the new one, and adjusted it until the hangers seated. Sounds a lot different from stock. No tune needed.</p>
         </div>
-        <div class="d-tags"><span class="tag">Exhaust</span><span class="tag">Jacking &amp; support</span><span class="tag">Mechanical assembly</span></div>
-        <div class="d-links"></div>
+        <p class="p-tags lbl"><span class="tag">Exhaust</span><span class="tag">Jacking &amp; support</span><span class="tag">Mechanical assembly</span></p>
       </div>
     </article>
 
     <!-- S650 Front End Repair -->
-    <article class="tile wide" data-cat="automotive" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/mustang-front/wheel.jpg" alt="Reinstalling the front wheel" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Automotive · 2026</span><h3 class="tile-title">S650 Front End Repair</h3></div>
-      <div class="detail" hidden>
-        <div class="slide"><img src="img/mustang-front/wheel.jpg" alt="Reinstalling the front wheel" loading="lazy"></div>
-        <div class="slide"><img src="img/mustang-front/teardown.jpeg" alt="Front end teardown in progress" loading="lazy"></div>
-        <div class="slide"><img src="img/mustang-front/teardown-subframe.jpg" alt="Bumper off, subframe exposed" loading="lazy"></div>
-        <div class="slide"><img src="img/mustang-front/lug-nuts.jpg" alt="Torquing lug nuts" loading="lazy"></div>
-        <div class="slide"><img src="img/mustang-front/bumper.jpeg" alt="Bumper detail" loading="lazy"></div>
-        <div class="slide"><img src="img/mustang-front/car.jpg" alt="The Mustang" loading="lazy"></div>
-        <div class="d-copy">
+    <article class="proj" data-cat="automotive">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/mustang-front/wheel.jpg" alt="Reinstalling the front wheel" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/mustang-front/teardown.jpeg" alt="Front end teardown in progress" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/mustang-front/teardown-subframe.jpg" alt="Bumper off, subframe exposed" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/mustang-front/lug-nuts.jpg" alt="Torquing lug nuts" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/mustang-front/bumper.jpeg" alt="Bumper detail" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/mustang-front/car.jpg" alt="The Mustang" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Automotive · 2026</p>
+        <h3 class="p-title">S650 Front End Repair</h3>
+        <div class="p-copy">
           <p>After a parking lot accident on my 2025 S650 EcoBoost, shops quoted around $2,200. I took the front end apart myself instead: bumper cover and trim, both side markers, the left headlight, both front wheel well covers, the inner fender lining and the rocker panel.</p>
           <p>There were no removal guides for the S650 rocker panel, so that part got figured out on the car. A shop did the paint correction and clear coat. I put it all back together.</p>
         </div>
-        <div class="d-tags"><span class="tag">Panel removal</span><span class="tag">Mechanical assembly</span></div>
-        <div class="d-links"></div>
+        <p class="p-tags lbl"><span class="tag">Panel removal</span><span class="tag">Mechanical assembly</span></p>
       </div>
     </article>
 
-    <!-- TVC Rocket: swap the .ph for an <img>, add .slide entries, and drop "wip" when it's done -->
-    <article class="tile wip" data-cat="robotics" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><div class="ph lbl">No photos yet</div></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Robotics · In progress</span><h3 class="tile-title">TVC Rocket</h3></div>
-      <div class="detail" hidden>
-        <div class="d-copy">
-          <p>Thrust vector controlled model rocket. Notes coming as it gets built.</p>
+  </div>
+
+  <!-- ───── IN PROGRESS ───── -->
+  <div class="wip" id="wip">
+    <p class="wip-head lbl">In progress</p>
+    <div class="wip-list">
+
+      <!-- TVC Rocket: add a .p-thumbs row when there are photos -->
+      <article class="wip-item" data-cat="robotics">
+        <p class="p-meta lbl">Robotics</p>
+        <h3 class="p-title">TVC Rocket</h3>
+        <p class="note">Thrust vector controlled model rocket. Notes coming as it gets built.</p>
+      </article>
+
+      <!-- Hexapod -->
+      <article class="wip-item" data-cat="robotics">
+        <p class="p-meta lbl">Robotics</p>
+        <h3 class="p-title">Hexapod</h3>
+        <p class="note">Six-legged walking robot. Notes coming as it gets built.</p>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/hexapod/hex-1.jpeg" alt="Hexapod build, photo 1" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-2.jpeg" alt="Hexapod build, photo 2" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-3.jpeg" alt="Hexapod build, photo 3" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-4.jpeg" alt="Hexapod build, photo 4" loading="lazy"></button>
         </div>
-        <div class="d-tags"></div>
-        <div class="d-links"></div>
-      </div>
-    </article>
+      </article>
 
-    <!-- Hexapod -->
-    <article class="tile wide wip" data-cat="robotics" tabindex="0" role="button" aria-haspopup="dialog">
-      <div class="tile-media"><img src="img/hexapod/hex-1.jpeg" alt="Hexapod build" loading="lazy"></div>
-      <div class="tile-cap"><span class="tile-meta lbl">Robotics · In progress</span><h3 class="tile-title">Hexapod</h3></div>
-      <div class="detail" hidden>
-        <div class="slide"><img src="img/hexapod/hex-1.jpeg" alt="Hexapod build, photo 1" loading="lazy"></div>
-        <div class="slide"><img src="img/hexapod/hex-2.jpeg" alt="Hexapod build, photo 2" loading="lazy"></div>
-        <div class="slide"><img src="img/hexapod/hex-3.jpeg" alt="Hexapod build, photo 3" loading="lazy"></div>
-        <div class="slide"><img src="img/hexapod/hex-4.jpeg" alt="Hexapod build, photo 4" loading="lazy"></div>
-        <div class="d-copy">
-          <p>Six-legged walking robot. Notes coming as it gets built.</p>
-        </div>
-        <div class="d-tags"></div>
-        <div class="d-links"></div>
-      </div>
-    </article>
-
+    </div>
   </div>
 </section>
 
@@ -446,44 +463,39 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   </div>
 </section>
 
+<!-- ───────── CONTACT ───────── -->
+<section class="block" id="contact">
+  <div class="s-head"><h2 class="s-title">Contact</h2></div>
+  <dl class="specs contact">
+    <div><dt class="lbl">Email</dt><dd><a href="mailto:sofialobynicheva@gmail.com">sofialobynicheva@gmail.com</a></dd></div>
+    <div><dt class="lbl">LinkedIn</dt><dd><a href="https://linkedin.com/in/sofialobynicheva" target="_blank" rel="noopener">in/sofialobynicheva</a></dd></div>
+    <div><dt class="lbl">GitHub</dt><dd><a href="https://github.com/sofialobynicheva" target="_blank" rel="noopener">sofialobynicheva</a></dd></div>
+  </dl>
+</section>
+
 </main>
 
 <!-- ───────── FOOTER ───────── -->
-<footer id="contact">
+<footer>
   <div class="wrap lbl">
     <span>© 2026 Sofia Lobynicheva</span>
-    <span class="f-links">
-      <a href="mailto:sofialobynicheva@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/sofialobynicheva" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/sofialobynicheva" target="_blank" rel="noopener">GitHub</a>
-    </span>
+    <span class="f-links"><a href="#top">Top <span aria-hidden="true">↑</span></a></span>
   </div>
 </footer>
 
-<!-- ───────── PROJECT POPUP ───────── -->
-<dialog id="modal" aria-labelledby="mTitle">
-  <button class="m-close" id="mClose" aria-label="Close">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+<!-- ───────── PHOTO VIEWER ───────── -->
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="lb-bar lbl"><span class="lb-count" id="lbCount"></span><span id="lbCap"></span></div>
+  <div class="lb-stage" id="lbStage"></div>
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
-  <div class="m-grid">
-    <div class="m-media" id="mMedia">
-      <div class="m-slides" id="mSlides"></div>
-      <button class="m-arrow prev" id="mPrev" aria-label="Previous photo">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button class="m-arrow next" id="mNext" aria-label="Next photo">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-      <div class="m-count lbl" id="mCount"></div>
-    </div>
-    <div class="m-info">
-      <p class="m-meta lbl" id="mMeta"></p>
-      <h3 class="m-title" id="mTitle"></h3>
-      <div class="m-copy" id="mCopy"></div>
-      <div class="m-tags lbl" id="mTags"></div>
-      <div class="m-links" id="mLinks"></div>
-    </div>
-  </div>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
 </dialog>
 
 <script>
@@ -495,104 +507,97 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   onScroll();
 })();
 
-/* ── FILTERS ── */
+/* ── FILTERS + image left/right alternation ── */
 (function () {
-  var grid = document.getElementById('grid');
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
-  var tiles = Array.prototype.slice.call(grid.querySelectorAll('.tile'));
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var buttons = all('.filters button');
+  var projects = all('#list .proj');
+  var wipItems = all('#wip .wip-item');
+  var wip = document.getElementById('wip');
+
+  function matches(el, f) { return f === 'all' || el.getAttribute('data-cat').split(' ').indexOf(f) !== -1; }
+
+  function apply(f) {
+    var n = 0;
+    projects.forEach(function (p) {
+      p.hidden = !matches(p, f);
+      if (p.hidden) return;
+      p.classList.toggle('is-first', n === 0);
+      p.classList.toggle('flip', n % 2 === 1);
+      n++;
+    });
+    var w = 0;
+    wipItems.forEach(function (it) { it.hidden = !matches(it, f); if (!it.hidden) w++; });
+    wip.hidden = w === 0;
+  }
+
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter');
       buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      tiles.forEach(function (t) {
-        t.hidden = f !== 'all' && t.getAttribute('data-cat').split(' ').indexOf(f) === -1;
-      });
-      grid.classList.toggle('filtered', f !== 'all');
+      apply(b.getAttribute('data-filter'));
     });
   });
+  apply('all');
 })();
 
-/* ── PROJECT POPUP ── */
+/* ── PHOTO VIEWER: click any photo to enlarge, arrows to page through that project ── */
 (function () {
-  var html   = document.documentElement;
-  var tiles  = Array.prototype.slice.call(document.querySelectorAll('.tile'));
-  var modal  = document.getElementById('modal');
-  var media  = document.getElementById('mMedia');
-  var slides = document.getElementById('mSlides');
-  var count  = document.getElementById('mCount');
+  var html  = document.documentElement;
+  var lb    = document.getElementById('lb');
+  var stage = document.getElementById('lbStage');
+  var count = document.getElementById('lbCount');
+  var cap   = document.getElementById('lbCap');
+  var items = [], idx = 0;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-  tiles.forEach(function (t) {
-    t.setAttribute('aria-label', t.querySelector('.tile-title').textContent + ', open details');
-  });
-
-  function slideIndex() { return Math.round(slides.scrollLeft / (slides.clientWidth || 1)); }
-  function updateCount() {
-    var n = slides.children.length;
-    count.textContent = pad(Math.min(slideIndex(), n - 1) + 1) + ' / ' + pad(n);
-  }
-  function go(delta) {
-    var n = slides.children.length;
-    var i = Math.max(0, Math.min(n - 1, slideIndex() + delta));
-    slides.scrollTo({ left: slides.clientWidth * i, behavior: 'smooth' });
-  }
-  slides.addEventListener('scroll', updateCount);
-  document.getElementById('mPrev').addEventListener('click', function () { go(-1); });
-  document.getElementById('mNext').addEventListener('click', function () { go(1); });
-  document.getElementById('mClose').addEventListener('click', function () { modal.close(); });
-  modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
-  modal.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft')  go(-1);
-    if (e.key === 'ArrowRight') go(1);
-  });
-  modal.addEventListener('close', function () {
-    html.classList.remove('modal-open');
-    slides.innerHTML = '';
-  });
-
-  function fill(id, source) {
-    document.getElementById(id).innerHTML = source ? source.innerHTML : '';
-  }
-
-  function openTile(tile) {
-    var d = tile.querySelector('.detail');
-    slides.innerHTML = '';
-    var found = d ? d.querySelectorAll('.slide') : [];
-    if (found.length) {
-      Array.prototype.forEach.call(found, function (s) { slides.appendChild(s.cloneNode(true)); });
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var src = items[idx].querySelector('img, video');
+    var el;
+    if (src.tagName === 'VIDEO') {
+      el = document.createElement('video');
+      el.src = src.getAttribute('src').split('#')[0];
+      el.muted = true; el.loop = true; el.autoplay = true; el.controls = true;
+      el.setAttribute('playsinline', '');
     } else {
-      var wrap = document.createElement('div');
-      wrap.className = 'slide';
-      var ph = tile.querySelector('.tile-media .ph');
-      if (ph) wrap.appendChild(ph.cloneNode(true));
-      slides.appendChild(wrap);
+      el = document.createElement('img');
+      el.src = src.getAttribute('src');
+      el.alt = src.alt;
     }
-    media.classList.toggle('single', slides.children.length < 2);
-    slides.scrollLeft = 0;
-    updateCount();
-
-    document.getElementById('mMeta').textContent  = tile.querySelector('.tile-meta').textContent;
-    document.getElementById('mTitle').textContent = tile.querySelector('.tile-title').textContent;
-    fill('mCopy',  d && d.querySelector('.d-copy'));
-    fill('mTags',  d && d.querySelector('.d-tags'));
-    fill('mLinks', d && d.querySelector('.d-links'));
-
-    html.classList.add('modal-open');
-    modal.showModal();
-
-    Array.prototype.forEach.call(slides.querySelectorAll('video'), function (v) {
-      v.muted = true;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-    });
+    stage.innerHTML = '';
+    stage.appendChild(el);
+    if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+    count.textContent = pad(idx + 1) + ' / ' + pad(items.length);
+    cap.textContent = items[idx].getAttribute('data-cap') || '';
   }
 
-  tiles.forEach(function (tile) {
-    tile.addEventListener('click', function () { openTile(tile); });
-    tile.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTile(tile); }
+  Array.prototype.forEach.call(document.querySelectorAll('.proj, .wip-item'), function (proj) {
+    var group = Array.prototype.slice.call(proj.querySelectorAll('.g-item'));
+    var title = proj.querySelector('.p-title').textContent;
+    group.forEach(function (g, i) {
+      var m = g.querySelector('img, video');
+      g.setAttribute('aria-label', 'Enlarge: ' + (m.getAttribute('alt') || m.getAttribute('aria-label') || title));
+      g.addEventListener('click', function () {
+        items = group;
+        lb.classList.toggle('single', group.length < 2);
+        lb.setAttribute('aria-label', title + ' photos');
+        html.classList.add('lb-open');
+        lb.showModal();
+        show(i);
+      });
     });
   });
+
+  document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
+  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (items.length < 2) return;
+    if (e.key === 'ArrowLeft')  show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  lb.addEventListener('close', function () { html.classList.remove('lb-open'); stage.innerHTML = ''; });
 })();
 </script>
 
