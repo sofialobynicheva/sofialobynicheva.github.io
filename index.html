@@ -66,8 +66,8 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
 .nav-links a { color: var(--ink-2); transition: color .2s; }
 .nav-links a:hover { color: var(--ink); }
 .nav-brand { font-family: var(--fh); letter-spacing: .08em; }
-@media (max-width: 560px) { .nav-links { gap: .9rem; font-size: 10px; letter-spacing: .1em; } .nav-brand { font-size: 10px; letter-spacing: .02em; white-space: nowrap; } }
-@media (max-width: 370px) { .nav-brand { font-size: 9px; } .nav-links { gap: .7rem; } }
+@media (max-width: 560px) { .nav-links { gap: .75rem; font-size: 9.5px; letter-spacing: .06em; } .nav-brand { font-size: 9.5px; letter-spacing: 0; white-space: nowrap; } }
+@media (max-width: 400px) { .nav-brand .ln { display: none; } }
 
 /* ───────── HERO ───────── */
 .hero { position: relative; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -131,6 +131,7 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
 .p-copy p { color: var(--ink-2); font-size: 13px; line-height: 1.8; max-width: 62ch; }
 .p-copy p + p { margin-top: 1rem; }
 .p-tags { margin-top: 1.5rem; color: var(--ink-3); line-height: 2; }
+.p-tags .tag { white-space: nowrap; }
 .p-tags .tag + .tag::before { content: "·"; margin: 0 .6rem; color: var(--line-2); }
 .p-links { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
 @media (max-width: 860px) {
@@ -159,8 +160,14 @@ dialog::backdrop { background: transparent; }
 dialog[open] { animation: fade .2s ease; }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
-.lb-stage { position: absolute; inset: 3.75rem 4.5rem; display: grid; place-items: center; }
-.lb-stage img, .lb-stage video { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+/* flex (not grid) so the % max-height below resolves against the stage's real height */
+.lb-stage { position: absolute; inset: 3.75rem 4.5rem; display: flex; align-items: center; justify-content: center; }
+.lb-stage img, .lb-stage video {
+  display: block; width: auto; height: auto; object-fit: contain;
+  max-width: min(1000px, 100%);
+  max-height: min(75vh, 100%); max-height: min(75dvh, 100%);
+  background: var(--bg); border: 1px solid var(--line);
+}
 .lb-btn {
   position: absolute; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center;
   color: var(--ink-2); transition: color .2s;
@@ -181,6 +188,17 @@ dialog.single .lb-prev, dialog.single .lb-next, dialog.single .lb-count { displa
   .lb-prev { left: calc(50% - 52px); }
   .lb-next { right: calc(50% - 52px); }
 }
+
+/* ───────── SKILLS ───────── */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+.skills div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.skills dt { color: var(--ink-3); padding-top: .2em; }
+.skills dd { color: var(--ink-2); }
+@media (max-width: 760px) {
+  .skills { grid-template-columns: 1fr; }
+  .skills div { grid-template-columns: 7.5rem 1fr; }
+}
+@media (max-width: 420px) { .skills div { grid-template-columns: 1fr; gap: .2rem; } }
 
 /* ───────── ABOUT ───────── */
 .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
@@ -222,9 +240,10 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
 <!-- ───────── NAV ───────── -->
 <nav id="nav">
   <div class="wrap">
-    <a class="nav-brand lbl" href="#top">Sofia Lobynicheva</a>
+    <a class="nav-brand lbl" href="#top">Sofia<span class="ln"> Lobynicheva</span></a>
     <ul class="nav-links lbl">
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -269,10 +288,63 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   -->
   <div id="list">
 
+    <!-- Rocket Flight Computer (phase 1 of the TVC rocket) -->
+    <article class="proj" data-cat="robotics electrical">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/flight-computer/boards.jpg" alt="The two finished flight computer boards"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/flight-computer/payload-bay.jpg" alt="Flight computer in the payload bay of the Estes Mayhem" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/flight-computer/boards-2.jpg" alt="Both perfboards side by side" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/flight-computer/bench-wiring.jpg" alt="Bench wiring before soldering to perfboard" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Robotics · Electrical · 2026</p>
+        <h3 class="p-title">Rocket Flight Computer</h3>
+        <div class="p-copy">
+          <p>A data logger that rides in the payload bay of an Estes Mayhem. An Arduino Nano reads an MPU-6050 and a BMP280 over I2C and writes acceleration, rotation and altitude to a microSD card over SPI, about 110 times a second, on its own 9V battery. The MPU is set to ±16 g and ±2000°/s to handle launch.</p>
+          <p>It's phase 1 of the TVC rocket. This flight data is what my Python simulator gets checked against before any control gains go onto hardware.</p>
+          <p>Everything is soldered point-to-point on two perfboards sized to the 43.5 mm bay, with vent holes drilled in the tube so the barometer reads outside air. With a D12-5 the rocket comes in around 230 g against a 283 g limit, about 5.5:1 thrust to weight.</p>
+          <p>The firmware zeroes altitude at the pad from 20 averaged readings, opens a new log file on every power-on so flights never overwrite each other, and flushes to the card every 0.5 s, so a power cut at landing loses at most half a second. On the bench, gravity reads 9.7–10.0 m/s² at rest and altitude noise is about ±0.2 m.</p>
+          <p>The hardest bug was power: it logged on USB but not on battery. A multimeter showed 3.6 V at VIN and 2.6 V on the 5V rail because the battery lead wasn't seating. After the fix it read 9.27 V, 5.06 V and 3.32 V. The brownouts had also corrupted the SD card, so it got reformatted.</p>
+          <p>Still open: it hasn't flown yet. First flight is on a D12-5.</p>
+        </div>
+        <p class="p-tags lbl"><span class="tag">Arduino</span><span class="tag">Embedded C++</span><span class="tag">I2C / SPI</span><span class="tag">Perfboard</span><span class="tag">Power debugging</span></p>
+      </div>
+    </article>
+
+    <!-- Hexapod -->
+    <article class="proj" data-cat="robotics">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead"><img src="img/hexapod/standing.jpg" alt="Hexapod standing on the desk with the HuskyLens head" style="object-position: 50% 78%" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item" data-cap="VIDEO"><video src="img/hexapod/walking.mp4#t=0.5" muted playsinline preload="metadata" aria-label="Hexapod walking on a tripod gait"></video></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-1.jpeg" alt="Hexapod build, top view" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-2.jpeg" alt="Hexapod build, side view" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-3.jpeg" alt="Servo wiring to the driver board" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/hexapod/hex-4.jpeg" alt="Hexapod build, legs assembled" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Robotics · 2026</p>
+        <h3 class="p-title">Hexapod</h3>
+        <div class="p-copy">
+          <p>A six-legged walking robot on the Freenove Big Hexapod chassis and a Raspberry Pi 5. I skipped the kit's example code and wrote the whole control stack myself in Python: servo driver, calibration, inverse kinematics, gaits and computer vision.</p>
+          <p>18 leg servos and 2 head servos run off two PCA9685 PWM chips, driven by my own code written from the datasheet. The 50 Hz prescaler comes from the 25 MHz oscillator and 12-bit counter: 25,000,000 / (4096 × 50) − 1 ≈ 121. The I2C bus runs at 400 kHz instead of 100 kHz, since every servo update is a write. Servo power switches on GPIO4, and every script cuts it in a finally block, so the legs go limp even after a crash.</p>
+          <p>The legs were assembled without centering the servos, so every joint was off by a random amount. A jog tool records the angle where each joint is straight, plus a direction sign for the mirrored side, which gives one formula for all 18: servo angle = straight + dir × joint angle. Per-joint limits keep the code from driving a leg into the body.</p>
+          <p>The leg inverse kinematics are derived by hand: hip yaw from atan2, then the femur and tibia as a 2-link problem solved with the law of cosines (33, 90 and 110 mm links). Forward kinematics agrees with IK to 9 × 10⁻¹⁴ mm on 200 random points. On the robot, all six legs sent to the same foot target took the same pose, which confirmed every calibration value. A phase-based gait generator runs a wave gait (one leg up at a time) and a tripod gait (three at a time), with step length ramping in and out so it doesn't lurch.</p>
+          <p>A HuskyLens camera on USB serial, kept off the servo bus, recognizes faces and tells me apart from strangers. A pan/tilt head follows faces with a proportional loop. Too much gain plus camera latency made it overshoot and run away, so the gain came down and got a rate limit.</p>
+          <p>The worst bug looked like dead servos. Reading both packs through the onboard ADC showed the servo pack at 2.7 V instead of 7–8 V: a bad pack, with mismatched cells in series over-draining the weaker one.</p>
+          <p>Still open: follow mode (written, being tuned), offline voice commands, status LEDs, IMU self-leveling, and a printed mount for the camera.</p>
+        </div>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi 5</span><span class="tag">Python</span><span class="tag">Inverse kinematics</span><span class="tag">Gait design</span><span class="tag">I2C</span><span class="tag">Computer vision</span></p>
+      </div>
+    </article>
+
     <!-- Motion Tracking Spotlight -->
     <article class="proj" data-cat="robotics electrical">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/spotlight/assembly-cad.jpg" alt="Motion tracking spotlight assembly"></button>
+        <button type="button" class="g-item p-lead"><img src="img/spotlight/assembly-cad.jpg" alt="Motion tracking spotlight assembly" loading="lazy"></button>
         <div class="p-thumbs">
           <button type="button" class="g-item"><img src="img/spotlight/housing.jpeg" alt="Spotlight housing from another angle" loading="lazy"></button>
           <button type="button" class="g-item"><img src="img/spotlight/overview.jpeg" alt="Spotlight mounted" loading="lazy"></button>
@@ -370,49 +442,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
       </div>
     </article>
 
-    <!-- MBRP Catback Exhaust -->
-    <article class="proj" data-cat="automotive">
-      <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/exhaust/tip.jpg" alt="Exhaust tip at the bumper cutout" loading="lazy"></button>
-        <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/exhaust/side.jpg" alt="Exhaust from the right side" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/exhaust/underside.jpg" alt="Hangers and routing underneath" loading="lazy"></button>
-        </div>
-      </div>
-      <div class="p-body">
-        <p class="p-meta lbl">Automotive · 2026</p>
-        <h3 class="p-title">MBRP Catback Exhaust</h3>
-        <div class="p-copy">
-          <p>MBRP Race Series catback on my 2025 S650 EcoBoost Mustang. Most of the work was getting the car up safely: finding the right S650 jacking points so the floor pans don't get damaged, and supporting it well enough to work underneath.</p>
-          <p>Unbolted the stock system from the cat back, fit the new one, and adjusted it until the hangers seated. Sounds a lot different from stock. No tune needed.</p>
-        </div>
-        <p class="p-tags lbl"><span class="tag">Exhaust</span><span class="tag">Jacking &amp; support</span><span class="tag">Mechanical assembly</span></p>
-      </div>
-    </article>
-
-    <!-- S650 Front End Repair -->
-    <article class="proj" data-cat="automotive">
-      <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/mustang-front/wheel.jpg" alt="Reinstalling the front wheel" loading="lazy"></button>
-        <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/mustang-front/teardown.jpeg" alt="Front end teardown in progress" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/mustang-front/teardown-subframe.jpg" alt="Bumper off, subframe exposed" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/mustang-front/lug-nuts.jpg" alt="Torquing lug nuts" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/mustang-front/bumper.jpeg" alt="Bumper detail" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/mustang-front/car.jpg" alt="The Mustang" loading="lazy"></button>
-        </div>
-      </div>
-      <div class="p-body">
-        <p class="p-meta lbl">Automotive · 2026</p>
-        <h3 class="p-title">S650 Front End Repair</h3>
-        <div class="p-copy">
-          <p>After a parking lot accident on my 2025 S650 EcoBoost, shops quoted around $2,200. I took the front end apart myself instead: bumper cover and trim, both side markers, the left headlight, both front wheel well covers, the inner fender lining and the rocker panel.</p>
-          <p>There were no removal guides for the S650 rocker panel, so that part got figured out on the car. A shop did the paint correction and clear coat. I put it all back together.</p>
-        </div>
-        <p class="p-tags lbl"><span class="tag">Panel removal</span><span class="tag">Mechanical assembly</span></p>
-      </div>
-    </article>
-
   </div>
 
   <!-- ───── IN PROGRESS ───── -->
@@ -420,28 +449,29 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     <p class="wip-head lbl">In progress</p>
     <div class="wip-list">
 
-      <!-- TVC Rocket: add a .p-thumbs row when there are photos -->
+      <!-- TVC Rocket -->
       <article class="wip-item" data-cat="robotics">
         <p class="p-meta lbl">Robotics</p>
         <h3 class="p-title">TVC Rocket</h3>
-        <p class="note">Thrust vector controlled model rocket. Notes coming as it gets built.</p>
+        <p class="note">Thrust vector controlled model rocket. The flight computer above is phase 1. A Python simulator is tuning the control loop, and a gimbaled motor mount with servos is next.</p>
       </article>
 
-      <!-- Hexapod -->
-      <article class="wip-item" data-cat="robotics">
-        <p class="p-meta lbl">Robotics</p>
-        <h3 class="p-title">Hexapod</h3>
-        <p class="note">Six-legged walking robot. Notes coming as it gets built.</p>
-        <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/hexapod/hex-1.jpeg" alt="Hexapod build, photo 1" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-2.jpeg" alt="Hexapod build, photo 2" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-3.jpeg" alt="Hexapod build, photo 3" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-4.jpeg" alt="Hexapod build, photo 4" loading="lazy"></button>
-        </div>
-      </article>
 
     </div>
   </div>
+</section>
+
+<!-- ───────── SKILLS ───────── -->
+<section class="block" id="skills">
+  <div class="s-head"><h2 class="s-title">Skills</h2></div>
+  <dl class="skills">
+    <div><dt class="lbl">CAD</dt><dd>Fusion 360, parametric modeling, reverse engineering, threaded assemblies</dd></div>
+    <div><dt class="lbl">Fabrication</dt><dd>3D printing, PETG for heat, enclosure design, thermal design</dd></div>
+    <div><dt class="lbl">Electronics</dt><dd>Raspberry Pi, Arduino, I2C / SPI, PWM drivers, servo control, perfboard soldering, relays, buck converters</dd></div>
+    <div><dt class="lbl">Power</dt><dd>12V DC systems, solar charging, LiFePO4, Li-ion packs, wire sizing for voltage drop, multimeter debugging</dd></div>
+    <div><dt class="lbl">Software</dt><dd>Python, Arduino C++, inverse kinematics, Linux over SSH, Git</dd></div>
+    <div><dt class="lbl">Automotive</dt><dd>Panel removal, exhaust install, jacking and support, mechanical assembly</dd></div>
+  </dl>
 </section>
 
 <!-- ───────── ABOUT ───────── -->
