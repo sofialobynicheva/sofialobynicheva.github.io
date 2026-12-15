@@ -71,7 +71,7 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
 
 /* ───────── HERO ───────── */
 .hero { position: relative; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
-/* MODEL SLOT: the canvas renders the hero model. Swap the placeholder gear for a .glb later. */
+/* MODEL SLOT: the canvas renders the hexapod wireframe from model/hexapod-wire.json. */
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .hero canvas:active { cursor: grabbing; }
 .hero .wrap {
@@ -255,7 +255,7 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
 
 <!-- ───────── HERO ───────── -->
 <header class="hero" id="top">
-  <canvas id="viewport" role="img" aria-label="3D model, drag to rotate"></canvas>
+  <canvas id="viewport" role="img" aria-label="3D wireframe of my hexapod robot, drag to rotate"></canvas>
   <div class="wrap">
     <h1>Sofia<br>Lobynicheva</h1>
     <p>General Engineering at Texas A&amp;M. I build robots, work on cars, and print most of the parts.</p>
@@ -612,35 +612,23 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
 </script>
 
 <!-- ── HERO MODEL ──
-     Placeholder: a monochrome wireframe gear drawn on the canvas.
-     When the STEP file arrives it gets converted to .glb and rendered here with three.js instead. -->
+     Monochrome wireframe of the hexapod (HuskyLens head), drawn on the canvas.
+     Edges come from the Fusion 360 assembly and live in model/hexapod-wire.json. -->
 <script>
 (() => {
   const cv = document.getElementById('viewport');
   const ctx = cv.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // spur gear as 3D line segments: [x1,y1,z1,x2,y2,z2,kind]
-  const segs = [];
-  const T = 0.26, N = 20, Ro = 1, Rr = 0.86;
-  const ring = (pts, z, kind) => { for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i+1)%pts.length]; segs.push([a[0],a[1],z,b[0],b[1],z,kind]); } };
-  const prof = [];
-  for (let i = 0; i < N; i++) {
-    const a = i / N * Math.PI * 2, w = Math.PI * 2 / N;
-    for (const [r, t] of [[Rr, a], [Ro, a + w*.18], [Ro, a + w*.42], [Rr, a + w*.6]]) prof.push([r*Math.cos(t), r*Math.sin(t)]);
-  }
-  ring(prof, T/2, 0); ring(prof, -T/2, 0);
-  for (const [x,y] of prof) segs.push([x,y,T/2,x,y,-T/2,0]);
-  const circ = (cx, cy, r, n) => Array.from({length:n}, (_,i) => { const t = i/n*Math.PI*2; return [cx + r*Math.cos(t), cy + r*Math.sin(t)]; });
-  const bore = circ(0,0,.2,40).map(([x,y]) => (Math.abs(y) < .045 && x > 0) ? [.25, y] : [x,y]);
-  ring(bore, T/2, 1); ring(bore, -T/2, 1);
-  for (let i = 0; i < bore.length; i += 5) segs.push([bore[i][0],bore[i][1],T/2,bore[i][0],bore[i][1],-T/2,1]);
-  ring(circ(0,0,.36,48), T/2 + .05, 1); ring(circ(0,0,.36,48), -T/2 - .05, 1);
-  for (let k = 0; k < 6; k++) {
-    const t = k/6*Math.PI*2, h = circ(.6*Math.cos(t), .6*Math.sin(t), .11, 28);
-    ring(h, T/2, 1); ring(h, -T/2, 1);
-  }
-  ring(circ(0,0,.76,64), T/2, 1); ring(circ(0,0,.76,64), -T/2, 1);
+  // hexapod wireframe, exported from the Fusion 360 model (model/hexapod-wire.json)
+  // flat ints: x1,y1,z1,x2,y2,z2,kind per segment, y pointing down, divided by `scale`
+  let segs = [];
+  fetch('model/hexapod-wire.json').then(r => r.json()).then(d => {
+    const k = 1 / d.scale, s = d.segs, out = [];
+    for (let i = 0; i < s.length; i += 7) out.push([s[i]*k, s[i+1]*k, s[i+2]*k, s[i+3]*k, s[i+4]*k, s[i+5]*k, s[i+6]]);
+    segs = out;
+    if (reduce) draw();
+  }).catch(() => {});
 
   let yaw = -0.6, pitch = 0.55, vy = reduce ? 0 : 0.0018, drag = null;
   let W, H, dpr, cx, cy, S;
@@ -649,8 +637,8 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
     cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     const narrow = W < 760;
-    cx = narrow ? W*.55 : W*.7; cy = narrow ? H*.32 : H*.45;
-    S = Math.min(narrow ? W*.36 : W*.18, H*.3);
+    cx = narrow ? W*.5 : W*.7; cy = narrow ? H*.3 : H*.4;
+    S = Math.min(narrow ? W*.29 : W*.18, H*.27);
     if (reduce) draw();
   };
   const proj = (x,y,z) => {
@@ -660,15 +648,22 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     const f = 4.2 / (4.2 + Z);
     return [cx + X*S*f, cy + Y*S*f, Z];
   };
+  // segments are bucketed by opacity so the whole model strokes in a few calls
+  const BUCKETS = 12, AMAX = .75;
   function draw() {
     ctx.clearRect(0,0,W,H);
     ctx.lineWidth = 1;
+    const paths = Array.from({length: BUCKETS}, () => new Path2D());
     for (const s of segs) {
       const a = proj(s[0],s[1],s[2]), b = proj(s[3],s[4],s[5]);
       const d = (a[2] + b[2]) / 2;
-      const al = Math.max(.08, Math.min(.75, .45 - d*.38)) * (s[6] ? .6 : 1);
-      ctx.strokeStyle = `rgba(242,242,242,${al})`;
-      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+      const al = Math.max(.08, Math.min(AMAX, .45 - d*.38)) * (s[6] ? .6 : 1);
+      const p = paths[Math.round(al / AMAX * (BUCKETS - 1))];
+      p.moveTo(a[0],a[1]); p.lineTo(b[0],b[1]);
+    }
+    for (let i = 1; i < BUCKETS; i++) {
+      ctx.strokeStyle = `rgba(242,242,242,${(i / (BUCKETS - 1) * AMAX).toFixed(3)})`;
+      ctx.stroke(paths[i]);
     }
   }
   function loop() { if (!drag) yaw += vy; draw(); requestAnimationFrame(loop); }
