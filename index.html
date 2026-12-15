@@ -131,7 +131,8 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
 .p-copy p { color: var(--ink-2); font-size: 13px; line-height: 1.8; max-width: 62ch; }
 .p-copy p + p { margin-top: 1rem; }
 .p-tags { margin-top: 1.5rem; color: var(--ink-3); line-height: 2; }
-.p-tags .tag { white-space: nowrap; }
+.p-tags .tag { display: inline-block; white-space: nowrap; }
+.p-body { min-width: 0; }
 .p-tags .tag + .tag::before { content: "·"; margin: 0 .6rem; color: var(--line-2); }
 .p-links { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
 @media (max-width: 860px) {
@@ -140,15 +141,17 @@ nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-co
   .p-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }
 
-/* in progress: compact list after the finished projects */
-.wip { border-top: 1px solid var(--line); padding-top: 1.25rem; }
-.wip-head { color: var(--ink-3); margin-bottom: 1.5rem; }
-.wip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 4.5rem); }
-.wip-item .p-meta { margin-bottom: .5rem; }
-.wip-item .p-title { font-size: 1rem; margin-bottom: .6rem; }
-.wip-item p.note { color: var(--ink-2); font-size: 13px; }
-.wip-item .p-thumbs { margin-top: 1rem; grid-template-columns: repeat(4, minmax(0, 72px)); }
-@media (max-width: 760px) { .wip-list { grid-template-columns: 1fr; } }
+/* simpler projects: same structure, smaller scale */
+.proj.compact { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); padding: clamp(2rem, 4.5vw, 3.25rem) 0; }
+.proj.compact.flip { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+.proj.compact .p-lead { aspect-ratio: 16 / 10; }
+.proj.compact .p-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+.proj.compact .p-title { margin-bottom: .9rem; }
+.p-meta .status { color: var(--ink-2); border: 1px solid var(--line-2); padding: .1rem .45rem; margin-left: .5rem; white-space: nowrap; }
+@media (max-width: 860px) {
+  .proj.compact, .proj.compact.flip { grid-template-columns: 1fr; }
+  .proj.compact .p-media { max-width: 520px; }
+}
 
 /* ───────── LIGHTBOX ───────── */
 dialog {
@@ -280,15 +283,14 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
       data-cat   : one or more of robotics / electrical / automotive / product (space-separated)
       .p-lead    : the large lead photo (add data-cap="CAD" on CAD renders)
       .p-thumbs  : the other photos/videos, one <button class="g-item"> each. Click enlarges.
-      .p-meta    : category · year
+      .p-meta    : category · year, plus <span class="status">In progress</span> while it's being built
       .p-copy, .p-tags, .p-links : text, tags, buttons. All shown on the page.
-    In-progress projects go in the .wip-list at the end as <article class="wip-item">.
-    When one is finished, move it up as a full .proj section.
+    Simpler projects get class="proj compact": same layout, smaller photo and spacing.
     Image left/right alternation is set by the script, so order is all you need to manage.
   -->
   <div id="list">
 
-    <!-- Rocket Flight Computer (phase 1 of the TVC rocket) -->
+    <!-- TVC Rocket (phase 1: flight computer) -->
     <article class="proj" data-cat="robotics electrical">
       <div class="p-media">
         <button type="button" class="g-item p-lead"><img src="img/flight-computer/boards.jpg" alt="The two finished flight computer boards"></button>
@@ -299,15 +301,12 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Robotics · Electrical · 2026</p>
-        <h3 class="p-title">Rocket Flight Computer</h3>
+        <p class="p-meta lbl">Robotics · Electrical · 2026<span class="status">In progress</span></p>
+        <h3 class="p-title">TVC Rocket</h3>
         <div class="p-copy">
-          <p>A data logger that rides in the payload bay of an Estes Mayhem. An Arduino Nano reads an MPU-6050 and a BMP280 over I2C and writes acceleration, rotation and altitude to a microSD card over SPI, about 110 times a second, on its own 9V battery. The MPU is set to ±16 g and ±2000°/s to handle launch.</p>
-          <p>It's phase 1 of the TVC rocket. This flight data is what my Python simulator gets checked against before any control gains go onto hardware.</p>
-          <p>Everything is soldered point-to-point on two perfboards sized to the 43.5 mm bay, with vent holes drilled in the tube so the barometer reads outside air. With a D12-5 the rocket comes in around 230 g against a 283 g limit, about 5.5:1 thrust to weight.</p>
-          <p>The firmware zeroes altitude at the pad from 20 averaged readings, opens a new log file on every power-on so flights never overwrite each other, and flushes to the card every 0.5 s, so a power cut at landing loses at most half a second. On the bench, gravity reads 9.7–10.0 m/s² at rest and altitude noise is about ±0.2 m.</p>
-          <p>The hardest bug was power: it logged on USB but not on battery. A multimeter showed 3.6 V at VIN and 2.6 V on the 5V rail because the battery lead wasn't seating. After the fix it read 9.27 V, 5.06 V and 3.32 V. The brownouts had also corrupted the SD card, so it got reformatted.</p>
-          <p>Still open: it hasn't flown yet. First flight is on a D12-5.</p>
+          <p>Thrust vector controlled model rocket, built in stages. Phase 1 is a flight computer for the payload bay of an Estes Mayhem. An Arduino Nano reads an MPU-6050 and a BMP280 over I2C and logs acceleration, rotation and altitude to microSD about 110 times a second, on its own 9V battery. This data is what the simulator gets checked against.</p>
+          <p>Soldered point-to-point on two perfboards sized to the 43.5 mm bay. The hardest bug was power. It logged on USB but not on battery, and a multimeter traced it to a loose battery lead that left 3.6 V at VIN.</p>
+          <p>Still open: it hasn't flown yet. First flight is on a D12-5. A Python simulator is tuning the control loop, and a gimbaled motor mount with servos is next.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Arduino</span><span class="tag">Embedded C++</span><span class="tag">I2C / SPI</span><span class="tag">Perfboard</span><span class="tag">Power debugging</span></p>
       </div>
@@ -326,104 +325,99 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Robotics · 2026</p>
+        <p class="p-meta lbl">Robotics · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">Hexapod</h3>
         <div class="p-copy">
-          <p>A six-legged walking robot on the Freenove Big Hexapod chassis and a Raspberry Pi 5. I skipped the kit's example code and wrote the whole control stack myself in Python: servo driver, calibration, inverse kinematics, gaits and computer vision.</p>
-          <p>18 leg servos and 2 head servos run off two PCA9685 PWM chips, driven by my own code written from the datasheet. The 50 Hz prescaler comes from the 25 MHz oscillator and 12-bit counter: 25,000,000 / (4096 × 50) − 1 ≈ 121. The I2C bus runs at 400 kHz instead of 100 kHz, since every servo update is a write. Servo power switches on GPIO4, and every script cuts it in a finally block, so the legs go limp even after a crash.</p>
-          <p>The legs were assembled without centering the servos, so every joint was off by a random amount. A jog tool records the angle where each joint is straight, plus a direction sign for the mirrored side, which gives one formula for all 18: servo angle = straight + dir × joint angle. Per-joint limits keep the code from driving a leg into the body.</p>
-          <p>The leg inverse kinematics are derived by hand: hip yaw from atan2, then the femur and tibia as a 2-link problem solved with the law of cosines (33, 90 and 110 mm links). Forward kinematics agrees with IK to 9 × 10⁻¹⁴ mm on 200 random points. On the robot, all six legs sent to the same foot target took the same pose, which confirmed every calibration value. A phase-based gait generator runs a wave gait (one leg up at a time) and a tripod gait (three at a time), with step length ramping in and out so it doesn't lurch.</p>
-          <p>A HuskyLens camera on USB serial, kept off the servo bus, recognizes faces and tells me apart from strangers. A pan/tilt head follows faces with a proportional loop. Too much gain plus camera latency made it overshoot and run away, so the gain came down and got a rate limit.</p>
-          <p>The worst bug looked like dead servos. Reading both packs through the onboard ADC showed the servo pack at 2.7 V instead of 7–8 V: a bad pack, with mismatched cells in series over-draining the weaker one.</p>
-          <p>Still open: follow mode (written, being tuned), offline voice commands, status LEDs, IMU self-leveling, and a printed mount for the camera.</p>
+          <p>A six-legged walking robot on the Freenove Big Hexapod chassis and a Raspberry Pi 5. I skipped the kit's example code and wrote the whole control stack myself in Python: servo driver, calibration, inverse kinematics, gaits and face tracking.</p>
+          <p>The 18 leg servos run off two PCA9685 PWM chips through a driver I wrote from the datasheet. The leg inverse kinematics are derived by hand with atan2 and the law of cosines, and forward kinematics matches them to 9 × 10⁻¹⁴ mm on 200 random points. A phase-based gait generator runs wave and tripod gaits.</p>
+          <p>A HuskyLens camera recognizes faces and tells me apart from strangers, and a pan/tilt head tracks them with a proportional loop. The hardest bug looked like dead servos: the onboard ADC showed the servo pack at 2.7 V instead of 7–8 V, from a bad pack with mismatched cells.</p>
+          <p>Still open: follow mode, voice commands and IMU self-leveling.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Raspberry Pi 5</span><span class="tag">Python</span><span class="tag">Inverse kinematics</span><span class="tag">Gait design</span><span class="tag">I2C</span><span class="tag">Computer vision</span></p>
+        <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/hexapod" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
     <!-- Motion Tracking Spotlight -->
     <article class="proj" data-cat="robotics electrical">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/spotlight/assembly-cad.jpg" alt="Motion tracking spotlight assembly" loading="lazy"></button>
+        <button type="button" class="g-item p-lead"><img src="img/spotlight/housing.jpeg" alt="Finished spotlight: sensor ring, servo gimbal and lamp" loading="lazy"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/spotlight/housing.jpeg" alt="Spotlight housing from another angle" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/spotlight/overview.jpeg" alt="Spotlight mounted" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/spotlight/top.jpg" alt="Top view showing the gimbal" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="VIDEO"><video src="img/spotlight/demo.mp4#t=0.5" muted playsinline preload="metadata" aria-label="Spotlight tracking demo"></video></button>
           <button type="button" class="g-item"><img src="img/spotlight/electronics.jpeg" alt="Electronics and wiring inside the enclosure" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-bracket-cad.png" alt="PIR sensor bracket model" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/spotlight/overview.jpeg" alt="Spotlight assembled on the bench" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/spotlight/top.jpg" alt="Top view showing the gimbal" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/spotlight/assembly-cad.jpg" alt="PIR sensor ring and gimbal" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="VIDEO"><video src="img/spotlight/demo.mp4#t=0.5" muted playsinline preload="metadata" aria-label="Spotlight tracking demo"></video></button>
           <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-enclosure-cad.png" alt="PIR sensor enclosure with threaded dome cap" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-bracket-cad.png" alt="PIR sensor bracket model" loading="lazy"></button>
         </div>
       </div>
       <div class="p-body">
         <p class="p-meta lbl">Robotics · Electrical · 2025</p>
         <h3 class="p-title">Motion Tracking Spotlight</h3>
         <div class="p-copy">
-          <p>A ring of HC-SR501 PIR sensors covers nearly every direction. When one trips, a Raspberry Pi Zero 2 WH works out which way it faces and sends I2C commands to a 16-channel PWM driver, which swings a 2-axis servo gimbal toward it.</p>
-          <p>The PWM driver handles servo timing, so the Pi's GPIO stays free and the OS scheduler doesn't add jitter. The lamp switches through an optocoupler-isolated relay to keep inductive kickback away from the Pi. 12V in, stepped down to 5V by an XL4015 buck converter for the Pi and servos.</p>
-          <p>Enclosure, sensor mounts and gimbal brackets are modeled in Fusion 360 and printed. It's a ceiling mount for now. The original plan was a tree, covering an outdoor perimeter.</p>
-          <p>Still open: the PIRs drift with outdoor temperature swings and false-trigger, and there's no weatherproof way to power it without running a wire.</p>
+          <p>A ring of PIR sensors covers nearly every direction. When one trips, a Raspberry Pi Zero 2 WH swings a 2-axis servo gimbal and lamp toward it.</p>
+          <p>A 16-channel PWM driver handles servo timing so the OS scheduler doesn't add jitter, and the lamp switches through an optoisolated relay to keep kickback off the Pi. The enclosure and gimbal brackets are modeled in Fusion 360 and printed.</p>
+          <p>Still open: the PIRs drift and false-trigger with outdoor temperature swings.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Servo control</span><span class="tag">Fusion 360</span><span class="tag">Enclosure design</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/motion-tracking-sentry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
-    <!-- Duramax Fuel Leak Diverter -->
-    <article class="proj" data-cat="automotive">
-      <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/fuel-diverter/installed.jpeg" alt="Diverter installed on the truck" loading="lazy"></button>
-        <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/fuel-diverter/leak.jpeg" alt="Fill hose leak before the fix" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/fuel-diverter/render-cad.jpg" alt="Diverter render" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/fuel-diverter/diverter-cad.png" alt="Diverter Fusion 360 model" loading="lazy"></button>
-        </div>
-      </div>
-      <div class="p-body">
-        <p class="p-meta lbl">Automotive · 2025</p>
-        <h3 class="p-title">Duramax Fuel Leak Diverter</h3>
-        <div class="p-copy">
-          <p>The 3.0L Duramax has a known fill hose leak that drips fuel onto the suspension and wears it out early. GM covered it in a technical service bulletin but never released a part.</p>
-          <p>This diverter catches the drip and routes it past the suspension to the ground.</p>
-        </div>
-        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Parametric modeling</span><span class="tag">Reverse engineering</span></p>
-      </div>
-    </article>
-
     <!-- Solar Sentry -->
     <article class="proj" data-cat="electrical">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/solar/street-after.jpg" alt="The street lit at night" loading="lazy"></button>
+        <button type="button" class="g-item p-lead"><img src="img/solar/controller.jpg" alt="Charge controller wired in the enclosure" loading="lazy"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/solar/street-before.jpg" alt="The street before the lights" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/enclosure.jpg" alt="Weatherproof enclosure with printed vent" loading="lazy"></button>
           <button type="button" class="g-item"><img src="img/solar/battery.jpg" alt="100Ah LiFePO4 battery with wiring" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/enclosure.jpg" alt="Weatherproof enclosure" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/controller.jpg" alt="Charge controller" loading="lazy"></button>
           <button type="button" class="g-item"><img src="img/solar/panels.jpg" alt="Three 100W panels" loading="lazy"></button>
           <button type="button" class="g-item"><img src="img/solar/lights.jpg" alt="LED lights installed" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/street-after.jpg" alt="The street lit at night" loading="lazy"></button>
           <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/enclosure-assembly-cad.png" alt="Enclosure cooling assembly" loading="lazy"></button>
           <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/vent-housing-cad.png" alt="Dual-fan vent housing" loading="lazy"></button>
           <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/vent-pipe-cad.png" alt="45 degree vent pipe" loading="lazy"></button>
           <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/fan-bracket-cad.png" alt="Angled fan bracket" loading="lazy"></button>
           <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/controller-base-cad.png" alt="Raised controller base" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/solar/street-before.jpg" alt="The street before the lights" loading="lazy"></button>
         </div>
       </div>
       <div class="p-body">
         <p class="p-meta lbl">Electrical · 2025</p>
         <h3 class="p-title">Solar Sentry</h3>
         <div class="p-copy">
-          <p>Off-grid 12V lighting for the street. Three 100W panels charge a 100Ah LiFePO4 battery through a charge controller. A 10AWG feeder covers the long run from the backyard to keep voltage drop down, then 14AWG landscape wire and Wago 221 connectors split it out to the lights, so any section can be isolated.</p>
-          <p>Two modes. Two 18W lights and one 36W light run dusk to dawn, 72W total. A separate 36W flood bar stays off until it sees motion, then runs for about 30 seconds. The battery is full by 2 PM in Texas sun and holds about 2.5 nights when it's overcast.</p>
-          <p>About $620 all in. Trenching 120V AC out to the street would have been $2,000 or more.</p>
-          <p>The enclosure sits in direct sun, so it has its own cooling: a dual-fan vent housing, a 45° vent pipe with ring gaskets, an angled fan bracket and a raised controller base for airflow underneath. All printed in PETG for heat. The fans only run above 90°F so they don't drain the battery they're cooling.</p>
+          <p>Off-grid 12V street lighting. Three 100W panels charge a 100Ah LiFePO4 battery. Three lights run dusk to dawn, and a 36W flood bar comes on with motion. The battery is full by 2 PM and holds about 2.5 overcast nights.</p>
+          <p>About $620 all in, versus $2,000+ to trench 120V AC to the street. The enclosure sits in direct sun, so it has a printed PETG fan vent that only runs above 90°F, so it doesn't drain the battery it's cooling.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">12V DC</span><span class="tag">LiFePO4</span><span class="tag">Off-grid</span><span class="tag">Fusion 360</span><span class="tag">Thermal design</span><span class="tag">PETG</span></p>
         <div class="p-links"><a class="btn lbl" href="https://docs.google.com/document/d/e/2PACX-1vSfy5GZDMHXy5edRup2MUSpb0m64ijIj2VoTAkH6L70IK3DSi_-fCkKyAo12rXHs16S7A8Qk8e4jiSx/pub" target="_blank" rel="noopener">Bill of materials <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
 
+    <!-- Duramax Fuel Leak Diverter -->
+    <article class="proj compact" data-cat="automotive">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead" data-cap="CAD"><img src="img/fuel-diverter/render-cad.jpg" alt="Diverter render" loading="lazy"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item"><img src="img/fuel-diverter/installed.jpeg" alt="Diverter installed on the truck" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="CAD"><img src="img/fuel-diverter/diverter-cad.png" alt="Diverter Fusion 360 model" loading="lazy"></button>
+          <button type="button" class="g-item"><img src="img/fuel-diverter/leak.jpeg" alt="Fill hose leak before the fix" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl">Automotive · 2025</p>
+        <h3 class="p-title">Duramax Fuel Leak Diverter</h3>
+        <div class="p-copy">
+          <p>The 3.0L Duramax has a known fill hose leak that drips fuel onto the suspension and wears it out early. GM covered it in a service bulletin but never released a part.</p>
+          <p>This printed diverter catches the drip and routes it past the suspension to the ground.</p>
+        </div>
+        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Parametric modeling</span><span class="tag">Reverse engineering</span></p>
+      </div>
+    </article>
+
     <!-- Smoke Bubble Wand (STEP file to come) -->
-    <article class="proj" data-cat="product">
+    <article class="proj compact" data-cat="product">
       <div class="p-media">
         <button type="button" class="g-item p-lead"><img src="img/smoke-wand/photo-1.jpg" alt="Printed smoke bubble wand parts" loading="lazy"></button>
         <div class="p-thumbs">
@@ -435,8 +429,8 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-meta lbl">Product · 2026</p>
         <h3 class="p-title">Smoke Bubble Wand</h3>
         <div class="p-copy">
-          <p>Handheld wand that makes smoke-filled bubbles, designed for a bubble artist.</p>
-          <p>Threaded, multi-part assembly: two barrel sections that screw together, a sleeve with a threaded side port, a vented nozzle and a threaded plug. Comes apart for cleaning and refilling.</p>
+          <p>A handheld wand that makes smoke-filled bubbles, designed for a bubble artist.</p>
+          <p>It's a threaded multi-part assembly (two barrel sections, a sleeve with a side port, a vented nozzle and a plug) that comes apart for cleaning and refilling.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Threaded assembly</span><span class="tag">3D printing</span><span class="tag">Product design</span></p>
       </div>
@@ -444,21 +438,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
 
   </div>
 
-  <!-- ───── IN PROGRESS ───── -->
-  <div class="wip" id="wip">
-    <p class="wip-head lbl">In progress</p>
-    <div class="wip-list">
-
-      <!-- TVC Rocket -->
-      <article class="wip-item" data-cat="robotics">
-        <p class="p-meta lbl">Robotics</p>
-        <h3 class="p-title">TVC Rocket</h3>
-        <p class="note">Thrust vector controlled model rocket. The flight computer above is phase 1. A Python simulator is tuning the control loop, and a gimbaled motor mount with servos is next.</p>
-      </article>
-
-
-    </div>
-  </div>
 </section>
 
 <!-- ───────── SKILLS ───────── -->
@@ -470,7 +449,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     <div><dt class="lbl">Electronics</dt><dd>Raspberry Pi, Arduino, I2C / SPI, PWM drivers, servo control, perfboard soldering, relays, buck converters</dd></div>
     <div><dt class="lbl">Power</dt><dd>12V DC systems, solar charging, LiFePO4, Li-ion packs, wire sizing for voltage drop, multimeter debugging</dd></div>
     <div><dt class="lbl">Software</dt><dd>Python, Arduino C++, inverse kinematics, Linux over SSH, Git</dd></div>
-    <div><dt class="lbl">Automotive</dt><dd>Panel removal, exhaust install, jacking and support, mechanical assembly</dd></div>
   </dl>
 </section>
 
@@ -487,7 +465,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
       <div><dt class="lbl">Major</dt><dd>General Engineering</dd></div>
       <div><dt class="lbl">Class</dt><dd>2030</dd></div>
       <div><dt class="lbl">Based</dt><dd>College Station, TX</dd></div>
-      <div><dt class="lbl">Tools</dt><dd>Fusion 360, Python, Raspberry Pi</dd></div>
       <div><dt class="lbl">Languages</dt><dd>English, Russian (native)</dd></div>
     </dl>
   </div>
@@ -542,8 +519,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var buttons = all('.filters button');
   var projects = all('#list .proj');
-  var wipItems = all('#wip .wip-item');
-  var wip = document.getElementById('wip');
 
   function matches(el, f) { return f === 'all' || el.getAttribute('data-cat').split(' ').indexOf(f) !== -1; }
 
@@ -556,9 +531,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
       p.classList.toggle('flip', n % 2 === 1);
       n++;
     });
-    var w = 0;
-    wipItems.forEach(function (it) { it.hidden = !matches(it, f); if (!it.hidden) w++; });
-    wip.hidden = w === 0;
   }
 
   buttons.forEach(function (b) {
@@ -601,7 +573,7 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     cap.textContent = items[idx].getAttribute('data-cap') || '';
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.proj, .wip-item'), function (proj) {
+  Array.prototype.forEach.call(document.querySelectorAll('.proj'), function (proj) {
     var group = Array.prototype.slice.call(proj.querySelectorAll('.g-item'));
     var title = proj.querySelector('.p-title').textContent;
     group.forEach(function (g, i) {
@@ -626,6 +598,14 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     if (items.length < 2) return;
     if (e.key === 'ArrowLeft')  show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var tx = null, ty = 0;
+  lb.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null || items.length < 2) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
   });
   lb.addEventListener('close', function () { html.classList.remove('lb-open'); stage.innerHTML = ''; });
 })();
