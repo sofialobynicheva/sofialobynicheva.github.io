@@ -258,7 +258,7 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   <canvas id="viewport" role="img" aria-label="3D wireframe of my hexapod robot, drag to rotate"></canvas>
   <div class="wrap">
     <h1>Sofia<br>Lobynicheva</h1>
-    <p>General Engineering at Texas A&amp;M. I build robots, work on cars, and print most of the parts.</p>
+    <p>General Engineering at Texas A&amp;M. I build robots and electronics, and work on cars.</p>
     <a class="btn lbl" href="#projects">Projects <span aria-hidden="true">↓</span></a>
   </div>
 </header>
@@ -274,13 +274,12 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
       <button type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
       <button type="button" data-filter="electrical" aria-pressed="false">Electrical</button>
       <button type="button" data-filter="automotive" aria-pressed="false">Automotive</button>
-      <button type="button" data-filter="product" aria-pressed="false">Product</button>
     </div>
   </div>
 
   <!--
     HOW TO ADD A PROJECT: copy any <article class="proj"> below and edit it.
-      data-cat   : one or more of robotics / electrical / automotive / product (space-separated)
+      data-cat   : one or more of robotics / electrical / automotive (space-separated, or empty: shows under All only)
       .p-lead    : the large lead photo (add data-cap="CAD" on CAD renders)
       .p-thumbs  : the other photos/videos, one <button class="g-item"> each. Click enlarges.
       .p-meta    : category · year, plus <span class="status">In progress</span> while it's being built
@@ -304,11 +303,11 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-meta lbl">Robotics · Electrical · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">TVC Rocket</h3>
         <div class="p-copy">
-          <p>Thrust vector controlled model rocket, built in stages. Phase 1 is a flight computer for the payload bay of an Estes Mayhem. An Arduino Nano reads an MPU-6050 and a BMP280 over I2C and logs acceleration, rotation and altitude to microSD about 110 times a second, on its own 9V battery. This data is what the simulator gets checked against.</p>
-          <p>Soldered point-to-point on two perfboards sized to the 43.5 mm bay. The hardest bug was power. It logged on USB but not on battery, and a multimeter traced it to a loose battery lead that left 3.6 V at VIN.</p>
-          <p>Still open: it hasn't flown yet. First flight is on a D12-5. A Python simulator is tuning the control loop, and a gimbaled motor mount with servos is next.</p>
+          <p>I'm building a model rocket that steers itself by tilting its motor. Step one was a flight computer that fits in the payload bay of an Estes Mayhem. It's an Arduino Nano with an accelerometer/gyro and a barometer, and it logs motion and altitude to a microSD card about 110 times a second. I'll use that data to check my simulator.</p>
+          <p>I soldered it onto two small perfboards cut to fit the 43.5 mm tube. The worst bug: it worked on USB but not on battery. A multimeter traced it to a loose battery wire.</p>
+          <p>Next: the first flight on a D12-5 motor, then a servo-driven motor mount. I'm tuning the control code in a Python simulator.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Arduino</span><span class="tag">Embedded C++</span><span class="tag">I2C / SPI</span><span class="tag">Perfboard</span><span class="tag">Power debugging</span></p>
+        <p class="p-tags lbl"><span class="tag">Arduino</span><span class="tag">C++</span><span class="tag">I2C / SPI</span><span class="tag">Soldering</span></p>
       </div>
     </article>
 
@@ -328,12 +327,11 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-meta lbl">Robotics · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">Hexapod</h3>
         <div class="p-copy">
-          <p>A six-legged walking robot on the Freenove Big Hexapod chassis and a Raspberry Pi 5. I skipped the kit's example code and wrote the whole control stack myself in Python: servo driver, calibration, inverse kinematics, gaits and face tracking.</p>
-          <p>The 18 leg servos run off two PCA9685 PWM chips through a driver I wrote from the datasheet. The leg inverse kinematics are derived by hand with atan2 and the law of cosines, and forward kinematics matches them to 9 × 10⁻¹⁴ mm on 200 random points. A phase-based gait generator runs wave and tripod gaits.</p>
-          <p>A HuskyLens camera recognizes faces and tells me apart from strangers, and a pan/tilt head tracks them with a proportional loop. The hardest bug looked like dead servos: the onboard ADC showed the servo pack at 2.7 V instead of 7–8 V, from a bad pack with mismatched cells.</p>
-          <p>Still open: follow mode, voice commands and IMU self-leveling.</p>
+          <p>A six-legged walking robot running on a Raspberry Pi 5. It's built on a Freenove kit, but I skipped the kit's example code and wrote everything myself in Python: the servo driver, calibration, leg math, walking gaits and face tracking.</p>
+          <p>I worked out the leg math by hand with trig, and it walks with two different gaits. A HuskyLens camera tells me apart from strangers, and the head turns to follow faces. For a while I thought the servos were dead. It turned out to be a bad battery pack putting out 2.7 V instead of 7–8 V.</p>
+          <p>Next: follow mode, voice commands and self-leveling.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Raspberry Pi 5</span><span class="tag">Python</span><span class="tag">Inverse kinematics</span><span class="tag">Gait design</span><span class="tag">I2C</span><span class="tag">Computer vision</span></p>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi 5</span><span class="tag">Python</span><span class="tag">Inverse kinematics</span><span class="tag">I2C</span><span class="tag">Computer vision</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/hexapod" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
@@ -356,11 +354,11 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-meta lbl">Robotics · Electrical · 2025</p>
         <h3 class="p-title">Motion Tracking Spotlight</h3>
         <div class="p-copy">
-          <p>A ring of PIR sensors covers nearly every direction. When one trips, a Raspberry Pi Zero 2 WH swings a 2-axis servo gimbal and lamp toward it.</p>
-          <p>A 16-channel PWM driver handles servo timing so the OS scheduler doesn't add jitter, and the lamp switches through an optoisolated relay to keep kickback off the Pi. The enclosure and gimbal brackets are modeled in Fusion 360 and printed.</p>
-          <p>Still open: the PIRs drift and false-trigger with outdoor temperature swings.</p>
+          <p>A ring of motion sensors watches almost every direction. When one goes off, a Raspberry Pi turns a lamp on a two-axis servo mount to point at it.</p>
+          <p>A separate servo driver board keeps the movement smooth, and a relay switches the lamp safely. I designed the enclosure and brackets in Fusion 360 and 3D printed them.</p>
+          <p>Still working on: the sensors false-trigger when outdoor temperatures swing.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Servo control</span><span class="tag">Fusion 360</span><span class="tag">Enclosure design</span></p>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Servos</span><span class="tag">Fusion 360</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/motion-tracking-sentry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
@@ -387,10 +385,10 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-meta lbl">Electrical · 2025</p>
         <h3 class="p-title">Solar Sentry</h3>
         <div class="p-copy">
-          <p>Off-grid 12V street lighting. Three 100W panels charge a 100Ah LiFePO4 battery. Three lights run dusk to dawn, and a 36W flood bar comes on with motion. The battery is full by 2 PM and holds about 2.5 overcast nights.</p>
-          <p>About $620 all in, versus $2,000+ to trench 120V AC to the street. The enclosure sits in direct sun, so it has a printed PETG fan vent that only runs above 90°F, so it doesn't drain the battery it's cooling.</p>
+          <p>Solar street lights for a street with no power. Three 100W panels charge a 100Ah battery that runs three lights from dusk to dawn, plus a flood light that comes on with motion. The battery is full by 2 PM and can last about two and a half cloudy nights.</p>
+          <p>It cost about $620 in total. Running power out to the street would have cost over $2,000. The box sits in full sun, so I designed a fan vent that only turns on above 90°F, so it doesn't drain the battery it's cooling.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">12V DC</span><span class="tag">LiFePO4</span><span class="tag">Off-grid</span><span class="tag">Fusion 360</span><span class="tag">Thermal design</span><span class="tag">PETG</span></p>
+        <p class="p-tags lbl"><span class="tag">Solar</span><span class="tag">12V DC</span><span class="tag">LiFePO4</span><span class="tag">Fusion 360</span></p>
         <div class="p-links"><a class="btn lbl" href="https://docs.google.com/document/d/e/2PACX-1vSfy5GZDMHXy5edRup2MUSpb0m64ijIj2VoTAkH6L70IK3DSi_-fCkKyAo12rXHs16S7A8Qk8e4jiSx/pub" target="_blank" rel="noopener">Bill of materials <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
@@ -409,15 +407,14 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-meta lbl">Automotive · 2025</p>
         <h3 class="p-title">Duramax Fuel Leak Diverter</h3>
         <div class="p-copy">
-          <p>The 3.0L Duramax has a known fill hose leak that drips fuel onto the suspension and wears it out early. GM covered it in a service bulletin but never released a part.</p>
-          <p>This printed diverter catches the drip and routes it past the suspension to the ground.</p>
+          <p>The 3.0L Duramax has a known leak at the fuel fill hose that drips diesel onto the suspension and wears it out early. GM acknowledged it but never made a fix part. I designed and printed a diverter that catches the drip and sends it past the suspension to the ground.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Parametric modeling</span><span class="tag">Reverse engineering</span></p>
+        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">3D printing</span><span class="tag">Reverse engineering</span></p>
       </div>
     </article>
 
     <!-- Smoke Bubble Wand (STEP file to come) -->
-    <article class="proj compact" data-cat="product">
+    <article class="proj compact" data-cat="">
       <div class="p-media">
         <button type="button" class="g-item p-lead"><img src="img/smoke-wand/photo-1.jpg" alt="Printed smoke bubble wand parts" loading="lazy"></button>
         <div class="p-thumbs">
@@ -426,13 +423,12 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Product · 2026</p>
+        <p class="p-meta lbl">2026</p>
         <h3 class="p-title">Smoke Bubble Wand</h3>
         <div class="p-copy">
-          <p>A handheld wand that makes smoke-filled bubbles, designed for a bubble artist.</p>
-          <p>It's a threaded multi-part assembly (two barrel sections, a sleeve with a side port, a vented nozzle and a plug) that comes apart for cleaning and refilling.</p>
+          <p>A handheld wand that makes smoke-filled bubbles, designed for a bubble artist. The parts screw together, so it comes apart for cleaning and refilling.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">Threaded assembly</span><span class="tag">3D printing</span><span class="tag">Product design</span></p>
+        <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">3D printing</span></p>
       </div>
     </article>
 
@@ -444,11 +440,10 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
 <section class="block" id="skills">
   <div class="s-head"><h2 class="s-title">Skills</h2></div>
   <dl class="skills">
-    <div><dt class="lbl">CAD</dt><dd>Fusion 360, parametric modeling, reverse engineering, threaded assemblies</dd></div>
-    <div><dt class="lbl">Fabrication</dt><dd>3D printing, PETG for heat, enclosure design, thermal design</dd></div>
-    <div><dt class="lbl">Electronics</dt><dd>Raspberry Pi, Arduino, I2C / SPI, PWM drivers, servo control, perfboard soldering, relays, buck converters</dd></div>
-    <div><dt class="lbl">Power</dt><dd>12V DC systems, solar charging, LiFePO4, Li-ion packs, wire sizing for voltage drop, multimeter debugging</dd></div>
-    <div><dt class="lbl">Software</dt><dd>Python, Arduino C++, inverse kinematics, Linux over SSH, Git</dd></div>
+    <div><dt class="lbl">CAD</dt><dd>Fusion 360, 3D printing</dd></div>
+    <div><dt class="lbl">Electronics</dt><dd>Raspberry Pi, Arduino, soldering, sensors and servos</dd></div>
+    <div><dt class="lbl">Power</dt><dd>12V DC and solar systems, LiFePO4 batteries</dd></div>
+    <div><dt class="lbl">Software</dt><dd>Python, C++, Linux, Git</dd></div>
   </dl>
 </section>
 
