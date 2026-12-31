@@ -4,243 +4,262 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sofia Lobynicheva</title>
-<meta name="description" content="Engineering student at Texas A&M. Robots, cars, electronics.">
+<meta name="description" content="General Engineering at Texas A&M. Robots, rockets, electronics, and cars.">
+<meta name="theme-color" content="#080809">
+<link rel="canonical" href="https://sofialobynicheva.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sofialobynicheva.com/">
+<meta property="og:title" content="Sofia Lobynicheva">
+<meta property="og:description" content="General Engineering at Texas A&M. Robots, rockets, electronics, and cars.">
+<meta property="og:image" content="https://sofialobynicheva.com/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="model/hexapod-wire.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Mono:wght@400&display=swap">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sofia Lobynicheva",
+  "url": "https://sofialobynicheva.com/",
+  "email": "mailto:sofialobynicheva@gmail.com",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Texas A&M University"
+  },
+  "sameAs": [
+    "https://github.com/sofialobynicheva",
+    "https://linkedin.com/in/sofialobynicheva"
+  ],
+  "description": "General Engineering at Texas A&M. Robots, rockets, electronics, and cars."
+}</script>
 <style>
-/* ───────── TOKENS: black, white, three greys. No accent color. ───────── */
-:root {
-  color-scheme: dark;
-  --bg:     #000000;
-  --tile:   #0b0b0b;
-  --line:   #222222;
-  --line-2: #2e2e2e;
-  --ink:    #f2f2f2;
-  --ink-2:  #a3a3a3;
-  --ink-3:  #6b6b6b;
-  --nav-h:  64px;
-  --pad:    clamp(1.25rem, 4vw, 3rem);
-  --f:      'Space Mono', ui-monospace, Menlo, Consolas, monospace;
-  --fh:     'Michroma', 'Space Mono', ui-sans-serif, sans-serif;
-}
-
-/* ───────── RESET ───────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   background: var(--bg); color: var(--ink);
-  font: 400 14px/1.65 var(--f);
+  font: 400 14px/1.68 var(--f);
   -webkit-font-smoothing: antialiased;
 }
 html.lb-open { overflow: hidden; }
-::selection { background: var(--ink); color: var(--bg); }
+::selection { background: var(--sel-bg, var(--ink)); color: var(--sel-fg, var(--bg)); }
 a { color: inherit; text-decoration: none; }
-img, video { max-width: 100%; display: block; }
+img { max-width: 100%; display: block; }
 button { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; cursor: pointer; }
 section { scroll-margin-top: var(--nav-h); }
 [hidden] { display: none !important; }
-:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 1px solid var(--accent, var(--ink)); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 200; background: var(--ink); color: var(--bg); padding: .55rem .9rem; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.skip-link:focus { top: 1rem; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
-.lbl { font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+.lbl { font-family: var(--fm, var(--f)); font-size: 11px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
 
-/* outlined button, SpaceX style */
 .btn {
-  display: inline-flex; align-items: center; gap: .9rem;
-  border: 1px solid var(--ink-3); padding: .85rem 1.25rem;
-  transition: background-color .2s, color .2s, border-color .2s;
+  display: inline-flex; align-items: center; gap: .85rem;
+  border: 1px solid var(--btn-border, var(--ink-3)); padding: .82rem 1.25rem;
+  transition: background .2s, color .2s, border-color .2s;
 }
-.btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { background: var(--btn-hover-bg, var(--ink)); color: var(--btn-hover-fg, var(--bg)); border-color: var(--btn-hover-border, var(--ink)); }
 
-/* ───────── NAV ───────── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding-top: env(safe-area-inset-top, 0px);
-  background: transparent; border-bottom: 1px solid transparent;
+  background: var(--nav-top-bg, transparent);
+  border-bottom: 1px solid transparent;
   transition: background-color .25s, border-color .25s;
 }
-nav.solid { background: var(--bg); border-bottom-color: var(--line); }
+nav.solid { background: var(--nav-solid-bg); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
 nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-brand { font-family: var(--fh); letter-spacing: .08em; padding: .5rem 0; }
 .nav-links { display: flex; gap: 1.75rem; list-style: none; }
-.nav-links a { color: var(--ink-2); transition: color .2s; }
-.nav-links a:hover { color: var(--ink); }
-.nav-brand { font-family: var(--fh); letter-spacing: .08em; }
-@media (max-width: 560px) { .nav-links { gap: .75rem; font-size: 9.5px; letter-spacing: .06em; } .nav-brand { font-size: 9.5px; letter-spacing: 0; white-space: nowrap; } }
+.nav-links a { color: var(--ink-2); padding: .5rem 0; position: relative; transition: color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--nav-active, var(--ink)); }
+.nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: .18rem; height: 1px; background: var(--accent-grad, var(--ink)); }
+@media (max-width: 560px) { .nav-links { gap: .85rem; font-size: 10px; } .nav-brand { font-size: 10px; white-space: nowrap; } }
 @media (max-width: 400px) { .nav-brand .ln { display: none; } }
 
-/* ───────── HERO ───────── */
-.hero { position: relative; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
-/* MODEL SLOT: the canvas renders the hexapod wireframe from model/hexapod-wire.json. */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .hero canvas:active { cursor: grabbing; }
 .hero .wrap {
   position: relative; pointer-events: none;
-  min-height: min(100svh, 900px);
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 1.25rem;
+  min-height: min(96svh, 880px);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 1.2rem;
   padding-top: calc(var(--nav-h) + 3rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
 }
-.hero h1 {
-  font-family: var(--fh); font-weight: 400; font-size: clamp(1.6rem, 6.4vw, 4.75rem); line-height: 1.1;
-  letter-spacing: 0; text-transform: uppercase;
-}
-.hero p { max-width: 40ch; color: var(--ink-2); }
+.hero h1 { font-family: var(--fh); font-weight: var(--fh-w, 400); font-size: clamp(1.85rem, 6.4vw, 4.9rem); line-height: 1.06; text-transform: uppercase; letter-spacing: var(--fh-ls, 0); }
+.hero p { max-width: 44ch; color: var(--ink-2); }
 .hero .btn { align-self: flex-start; pointer-events: auto; margin-top: .5rem; }
+.drag-hint { position: absolute; right: var(--pad); bottom: clamp(2.5rem, 6vw, 4.5rem); color: var(--ink-3); pointer-events: none; transition: opacity .4s; }
+.drag-hint.hidden { opacity: 0; }
+@media (max-width: 760px) { .drag-hint { top: calc(var(--nav-h) + 1rem); bottom: auto; } }
 
-/* ───────── SECTIONS ───────── */
-.block { padding-top: clamp(4rem, 9vw, 7rem); }
+/* Split hero variant */
+.hero.split-hero .wrap { min-height: auto; display: block; padding-top: calc(var(--nav-h) + clamp(2.5rem, 5vw, 4.5rem)); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); pointer-events: auto; }
+.split-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: stretch; }
+@media (max-width: 860px) { .split-grid { grid-template-columns: 1fr; } }
+.split-copy { display: flex; flex-direction: column; justify-content: center; gap: 1.15rem; }
+.split-copy .btn { align-self: flex-start; margin-top: .6rem; }
+.vp-box { position: relative; min-height: 380px; border: 1px solid var(--line); background: var(--vp-bg, #070a12); overflow: hidden; }
+.vp-box .vp-tag { position: absolute; left: .9rem; top: .85rem; color: var(--vp-ink, #94a3b8); pointer-events: none; z-index: 2; }
+.vp-box .drag-hint { right: .9rem; bottom: .85rem; top: auto; color: var(--vp-ink, #94a3b8); z-index: 2; }
+
+.block { padding-top: clamp(4rem, 8.5vw, 6.75rem); }
 .s-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem;
-  padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); position: relative;
 }
-.s-title { font-family: var(--fh); font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+.s-title { font-family: var(--fh); font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: var(--fh-w, 400); letter-spacing: .03em; text-transform: uppercase; }
 
-/* ───────── FILTERS ───────── */
-.filters { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.filters button { color: var(--ink-3); padding: .25rem 0; border-bottom: 1px solid transparent; transition: color .2s; }
+.filters { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; }
+.filters button { color: var(--ink-3); padding: .35rem 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .filters button:hover { color: var(--ink-2); }
-.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent, var(--ink)); }
+.filters .f-cnt { opacity: .6; font-size: 10px; }
 
-/* ───────── PROJECTS: one full-width section each, no boxes ───────── */
 .proj {
-  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
   gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start;
-  padding: clamp(3rem, 7vw, 5rem) 0;
+  padding: clamp(2.75rem, 6.5vw, 4.75rem) 0;
   border-top: 1px solid var(--line);
 }
-.proj.is-first { border-top: 0; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
-.proj.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.proj.is-first { border-top: 0; padding-top: clamp(1.5rem, 3vw, 2.25rem); }
+.proj.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); }
 .proj.flip .p-media { order: 2; }
-.p-media { display: grid; gap: .5rem; min-width: 0; }
-.g-item { display: block; position: relative; width: 100%; overflow: hidden; background: var(--tile); cursor: zoom-in; }
-.g-item img, .g-item video { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.p-media { display: grid; gap: .45rem; min-width: 0; }
+.g-item { display: block; position: relative; width: 100%; overflow: hidden; background: var(--tile); cursor: zoom-in; border: 1px solid var(--line); }
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s, transform .35s ease; }
 .p-lead { aspect-ratio: 3 / 2; }
-.p-lead:hover img { opacity: .88; }
-.p-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: .5rem; }
+.p-lead.fit-contain { background: var(--contain-bg, #09090b); }
+.p-lead.fit-contain img { object-fit: contain; padding: .35rem; }
+.p-lead:hover img { opacity: .92; transform: scale(1.015); }
+.p-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: .45rem; }
 .p-thumbs .g-item { aspect-ratio: 1; }
-.p-thumbs .g-item img, .p-thumbs .g-item video { opacity: .7; }
-.p-thumbs .g-item:hover img, .p-thumbs .g-item:hover video,
-.p-thumbs .g-item:focus-visible img, .p-thumbs .g-item:focus-visible video { opacity: 1; }
+.p-thumbs .g-item img { opacity: .84; }
+.p-thumbs .g-item:hover img, .p-thumbs .g-item:focus-visible img { opacity: 1; transform: scale(1.04); }
 .g-item[data-cap]::after {
-  content: attr(data-cap); position: absolute; left: .4rem; bottom: .35rem;
-  font-size: 9px; letter-spacing: .12em; color: var(--ink-2); background: rgba(0,0,0,.75); padding: .05rem .35rem;
+  content: attr(data-cap); position: absolute; left: .35rem; bottom: .35rem;
+  font-family: var(--fm, var(--f)); font-size: 9px; letter-spacing: .12em;
+  color: var(--cap-fg, #fff); background: var(--cap-bg, rgba(0,0,0,.82)); padding: .08rem .38rem;
+  border: 1px solid var(--cap-border, var(--line-2));
 }
-.p-lead[data-cap]::after { left: .75rem; bottom: .75rem; font-size: 10px; }
-.p-meta { color: var(--ink-3); margin-bottom: .9rem; }
-.p-title { font-family: var(--fh); font-weight: 400; font-size: clamp(1.05rem, 1.9vw, 1.4rem); line-height: 1.4; text-transform: uppercase; margin-bottom: 1.25rem; text-wrap: balance; }
-.p-copy p { color: var(--ink-2); font-size: 13px; line-height: 1.8; max-width: 62ch; }
-.p-copy p + p { margin-top: 1rem; }
-.p-tags { margin-top: 1.5rem; color: var(--ink-3); line-height: 2; }
+.p-lead[data-cap]::after { left: .65rem; bottom: .65rem; font-size: 10px; }
+.p-meta { color: var(--ink-3); margin-bottom: .85rem; }
+.p-num { color: var(--accent, var(--ink)); margin-right: .65rem; }
+.p-meta .status { color: var(--status-fg, var(--ink-2)); border: 1px solid var(--status-border, var(--line-2)); padding: .1rem .45rem; margin-left: .55rem; white-space: nowrap; }
+.p-title { font-family: var(--fh); font-weight: var(--fh-w, 400); font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.35; text-transform: uppercase; margin-bottom: 1.15rem; text-wrap: balance; }
+.p-copy p { color: var(--ink-2); font-size: 13.5px; line-height: 1.8; max-width: 60ch; }
+.p-copy p + p { margin-top: .95rem; }
+.p-tags { margin-top: 1.4rem; color: var(--ink-3); line-height: 2; }
 .p-tags .tag { display: inline-block; white-space: nowrap; }
+.p-tags .tag + .tag::before { content: "·"; margin: 0 .55rem; color: var(--line-2); }
+.p-links { margin-top: 1.6rem; display: flex; gap: .75rem; flex-wrap: wrap; }
 .p-body { min-width: 0; }
-.p-tags .tag + .tag::before { content: "·"; margin: 0 .6rem; color: var(--line-2); }
-.p-links { margin-top: 1.75rem; display: flex; gap: .75rem; flex-wrap: wrap; }
 @media (max-width: 860px) {
   .proj, .proj.flip { grid-template-columns: 1fr; gap: 1.5rem; }
   .proj.flip .p-media { order: 0; }
-  .p-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .p-thumbs { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
 }
-
-/* simpler projects: same structure, smaller scale */
-.proj.compact { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); padding: clamp(2rem, 4.5vw, 3.25rem) 0; }
-.proj.compact.flip { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+.proj.compact { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); padding: clamp(2rem, 4.5vw, 3.25rem) 0; }
+.proj.compact.flip { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); }
 .proj.compact .p-lead { aspect-ratio: 16 / 10; }
-.proj.compact .p-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
-.proj.compact .p-title { margin-bottom: .9rem; }
-.p-meta .status { color: var(--ink-2); border: 1px solid var(--line-2); padding: .1rem .45rem; margin-left: .5rem; white-space: nowrap; }
-@media (max-width: 860px) {
-  .proj.compact, .proj.compact.flip { grid-template-columns: 1fr; }
-  .proj.compact .p-media { max-width: 520px; }
-}
+@media (max-width: 860px) { .proj.compact, .proj.compact.flip { grid-template-columns: 1fr; } .proj.compact .p-media { max-width: 520px; } }
 
-/* ───────── LIGHTBOX ───────── */
-dialog {
-  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
-  width: 100%; height: 100%; max-width: 100%; max-height: 100%;
-  background: var(--bg); color: var(--ink);
-}
-dialog::backdrop { background: transparent; }
-dialog[open] { animation: fade .2s ease; }
-@keyframes fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
-/* flex (not grid) so the % max-height below resolves against the stage's real height */
-.lb-stage { position: absolute; inset: 3.75rem 4.5rem; display: flex; align-items: center; justify-content: center; }
-.lb-stage img, .lb-stage video {
-  display: block; width: auto; height: auto; object-fit: contain;
-  max-width: min(1000px, 100%);
-  max-height: min(75vh, 100%); max-height: min(75dvh, 100%);
-  background: var(--bg); border: 1px solid var(--line);
-}
-.lb-btn {
-  position: absolute; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center;
-  color: var(--ink-2); transition: color .2s;
-}
-.lb-btn:hover { color: var(--ink); }
-.lb-close { top: calc(.75rem + env(safe-area-inset-top, 0px)); right: .75rem; }
-.lb-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
-.lb-next { right: .75rem; top: 50%; transform: translateY(-50%); }
-.lb-bar {
-  position: absolute; left: 1.25rem; right: 4rem; top: calc(1.2rem + env(safe-area-inset-top, 0px));
-  display: flex; gap: 1.25rem; color: var(--ink-3); font-variant-numeric: tabular-nums;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-dialog.single .lb-prev, dialog.single .lb-next, dialog.single .lb-count { display: none; }
-@media (max-width: 760px) {
-  .lb-stage { inset: 3.75rem .5rem 4.5rem; }
-  .lb-prev, .lb-next { top: auto; transform: none; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px)); }
-  .lb-prev { left: calc(50% - 52px); }
-  .lb-next { right: calc(50% - 52px); }
-}
-
-/* ───────── SKILLS ───────── */
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
-.skills div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-.skills dt { color: var(--ink-3); padding-top: .2em; }
+.skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.skills dt { color: var(--dt-color, var(--ink-3)); padding-top: .15em; }
 .skills dd { color: var(--ink-2); }
-@media (max-width: 760px) {
-  .skills { grid-template-columns: 1fr; }
-  .skills div { grid-template-columns: 7.5rem 1fr; }
-}
-@media (max-width: 420px) { .skills div { grid-template-columns: 1fr; gap: .2rem; } }
+@media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
 
-/* ───────── ABOUT ───────── */
 .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .about-bio { padding-right: clamp(1.5rem, 4vw, 3.5rem); border-right: 1px solid var(--line); }
-.about-bio p { max-width: 58ch; color: var(--ink-2); line-height: 1.8; }
+.about-bio p { max-width: 56ch; color: var(--ink-2); line-height: 1.8; }
 .about-bio p + p { margin-top: 1rem; }
 .specs { padding-left: clamp(1.5rem, 4vw, 3.5rem); }
 .specs div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .specs div:first-child { padding-top: 0; }
-.specs dt { color: var(--ink-3); padding-top: .2em; }
+.specs dt { color: var(--dt-color, var(--ink-3)); padding-top: .15em; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 2rem; } .about-bio { padding-right: 0; border-right: 0; } .specs { padding-left: 0; } }
+.contact { max-width: 640px; padding-left: 0; }
+.contact a { color: var(--link-color, var(--ink-2)); transition: color .2s; }
+.contact a:hover { color: var(--accent, var(--ink)); }
+
+footer { margin-top: clamp(4rem, 8.5vw, 6.5rem); border-top: 1px solid var(--line); }
+footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-3); }
+
+dialog { position: fixed; inset: 0; margin: 0; padding: 0; border: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; background: rgba(5,5,8,.96); color: #f2f2f2; }
+dialog::backdrop { background: transparent; }
+.lb-stage { position: absolute; inset: 3.75rem 4.5rem 4.5rem; display: flex; align-items: center; justify-content: center; }
+.lb-stage img, .lb-stage video { max-width: min(1080px, 100%); max-height: 100%; border: 1px solid #2c2c34; background: #000; }
+.lb-btn { position: absolute; z-index: 2; width: 42px; height: 42px; display: grid; place-items: center; color: #b5b5c0; transition: color .2s; }
+.lb-btn:hover { color: #fff; }
+.lb-close { top: .75rem; right: .75rem; }
+.lb-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: .75rem; top: 50%; transform: translateY(-50%); }
+.lb-bar { position: absolute; left: 1.25rem; top: 1.2rem; display: flex; gap: .75rem; color: #8c8c99; }
+.lb-badge { color: #fff; border: 1px solid #444; padding: .06rem .4rem; font-size: 10px; }
+.lb-cap { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.25rem; text-align: center; color: #c4c4cf; font-size: 12px; }
+dialog.single .lb-prev, dialog.single .lb-next, dialog.single .lb-count { display: none; }
 @media (max-width: 760px) {
-  .about { grid-template-columns: 1fr; gap: 2rem; }
-  .about-bio { padding-right: 0; border-right: 0; }
-  .specs { padding-left: 0; }
-  .specs div { grid-template-columns: 7.5rem 1fr; }
+  .lb-stage { inset: 3.75rem .75rem 6.5rem; }
+  .lb-cap { bottom: 3.8rem; font-size: 11px; }
+  .lb-prev, .lb-next { top: auto; transform: none; bottom: .75rem; }
+  .lb-prev { left: calc(50% - 52px); } .lb-next { right: calc(50% - 52px); }
+}
+@media print {
+  nav, .hero canvas, .drag-hint, .filters, .p-thumbs, footer { display: none !important; }
 }
 
-/* ───────── FOOTER ───────── */
-footer { margin-top: clamp(4rem, 9vw, 7rem); border-top: 1px solid var(--line); }
-footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; color: var(--ink-3); }
-.f-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.f-links a { color: var(--ink-2); transition: color .2s; }
-.f-links a:hover { color: var(--ink); }
+:root {
+  color-scheme: dark;
+  --bg: #080809;
+  --tile: #101012;
+  --line: #212125;
+  --line-2: #35353b;
+  --ink: #f4f4f5;
+  --ink-2: #b0b0b8;
+  --ink-3: #80808a;
+  --accent: #ef4444;
+  --accent-grad: linear-gradient(90deg, #dc2626, #f97316);
+  --dt-color: #80808a;
+  --link-color: #d4d4dc;
+  --nav-h: 62px;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --f: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+  --fm: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+  --fh: 'Michroma', 'Space Mono', ui-sans-serif, sans-serif;
+  --fh-w: 400;
+  --fh-ls: 0;
+  --nav-top-bg: linear-gradient(to bottom, rgba(8,8,9,.88), transparent);
+  --nav-solid-bg: rgba(8,8,9,.94);
+  --btn-border: #4a2323;
+  --btn-hover-bg: var(--accent-grad);
+  --btn-hover-fg: #ffffff;
+  --btn-hover-border: transparent;
+  --contain-bg: linear-gradient(155deg, #150c0d, #080809);
+}
+body { font-size: 13px; line-height: 1.78; }
+.p-copy p, .about-bio p, .skills dd, .specs dd { font-size: 13px; line-height: 1.8; }
+.hero {
+  background:
+    radial-gradient(62vw 42vh at 78% 100%, rgba(220, 38, 38, .20), transparent 70%),
+    radial-gradient(40vw 28vh at 22% 100%, rgba(249, 115, 22, .10), transparent 70%),
+    #080809;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #dc2626 0%, #f97316 38%, #212125 100%) 1;
+}
+.s-head::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 72px; height: 2px; background: var(--accent-grad); }
+.p-meta .status { border-color: rgba(239,68,68,.55); color: #fca5a5; }
+.p-num { color: #ef4444; }
+.nav-brand::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--accent-grad); margin-right: .6rem; vertical-align: 1px; }
 
-/* ───────── CONTACT ───────── */
-.contact { max-width: 640px; padding-left: 0; }
-.contact dd { overflow-wrap: break-word; min-width: 0; }
-@media (max-width: 760px) { .contact div { grid-template-columns: 5.5rem 1fr; } }
-.contact a { color: var(--ink-2); transition: color .2s; }
-.contact a:hover { color: var(--ink); }
-
-/* no selection highlight while clicking through photos */
-.g-item, .lb-btn { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.g-item img, .lb-stage img, .lb-stage video { -webkit-user-drag: none; }
 </style>
 </head>
 <body>
-
-<!-- ───────── NAV ───────── -->
+<a class="skip-link" href="#projects">Skip to projects</a>
 <nav id="nav">
   <div class="wrap">
     <a class="nav-brand lbl" href="#top">Sofia<span class="ln"> Lobynicheva</span></a>
@@ -252,159 +271,165 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     </ul>
   </div>
 </nav>
-
-<!-- ───────── HERO ───────── -->
 <header class="hero" id="top">
   <canvas id="viewport" role="img" aria-label="3D wireframe of my hexapod robot, drag to rotate"></canvas>
+  <span class="drag-hint lbl" id="dragHint" aria-hidden="true">Drag to rotate</span>
   <div class="wrap">
     <h1>Sofia<br>Lobynicheva</h1>
-    <p>General Engineering at Texas A&amp;M. I build robots and electronics, and work on cars.</p>
+    <p>General Engineering at Texas A&amp;M. I build robots, rockets, and electronics, and work on cars.</p>
     <a class="btn lbl" href="#projects">Projects <span aria-hidden="true">↓</span></a>
   </div>
 </header>
-
 <main class="wrap">
-
-<!-- ───────── PROJECTS ───────── -->
 <section class="block" id="projects">
   <div class="s-head">
     <h2 class="s-title">Projects</h2>
     <div class="filters lbl" role="group" aria-label="Filter projects">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
-      <button type="button" data-filter="electrical" aria-pressed="false">Electrical</button>
-      <button type="button" data-filter="automotive" aria-pressed="false">Automotive</button>
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="f-cnt">(7)</span></button>
+      <button type="button" data-filter="robotics" aria-pressed="false">Robotics <span class="f-cnt">(4)</span></button>
+      <button type="button" data-filter="electrical" aria-pressed="false">Electrical <span class="f-cnt">(4)</span></button>
+      <button type="button" data-filter="cad" aria-pressed="false">CAD <span class="f-cnt">(5)</span></button>
+      <button type="button" data-filter="automotive" aria-pressed="false">Automotive <span class="f-cnt">(1)</span></button>
     </div>
   </div>
-
-  <!--
-    HOW TO ADD A PROJECT: copy any <article class="proj"> below and edit it.
-      data-cat   : one or more of robotics / electrical / automotive (space-separated, or empty: shows under All only)
-      .p-lead    : the large lead photo (add data-cap="CAD" on CAD renders)
-      .p-thumbs  : the other photos/videos, one <button class="g-item"> each. Click enlarges.
-      .p-meta    : category · year, plus <span class="status">In progress</span> while it's being built
-      .p-copy, .p-tags, .p-links : text, tags, buttons. All shown on the page.
-    Simpler projects get class="proj compact": same layout, smaller photo and spacing.
-    Image left/right alternation is set by the script, so order is all you need to manage.
-  -->
+  <p class="sr-only" id="filterStatus" aria-live="polite"></p>
   <div id="list">
-
-    <!-- TVC Rocket (phase 1: flight computer) -->
-    <article class="proj" data-cat="robotics electrical">
+    <article class="proj" id="sonde" data-cat="robotics electrical cad">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/flight-computer/boards.jpg" alt="The two finished flight computer boards"></button>
+        <button type="button" class="g-item p-lead" data-full="img/sonde/creature-hud.webp" data-kind="img"><img src="img/sonde/creature-hud.webp" alt="2-inch ST7789 screen running the Vasya pixel-art home screen" style="object-position: 50% 34%" fetchpriority="high" decoding="async"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/flight-computer/payload-bay.jpg" alt="Flight computer in the payload bay of the Estes Mayhem" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/flight-computer/boards-2.jpg" alt="Both perfboards side by side" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/flight-computer/bench-wiring.jpg" alt="Bench wiring before soldering to perfboard" loading="lazy"></button>
+          <button type="button" class="g-item" data-full="img/sonde/enclosure-faceplate.webp" data-kind="img"><img src="img/sonde/enclosure-faceplate-thumb.webp" alt="3D-printed faceplate, enclosure, GPS and barometer" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/sonde/sensor-stack.webp" data-kind="img"><img src="img/sonde/sensor-stack-thumb.webp" alt="Soldered sensor stack: Pi Zero 2 W, LoRa radio, battery gauge, IMU, barometer and GPS" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/sonde/pi-soldering.webp" data-kind="img"><img src="img/sonde/pi-soldering-thumb.webp" alt="Wires soldered directly to the Pi Zero 2 W header" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/sonde/early-ui.webp" data-kind="img"><img src="img/sonde/early-ui-thumb.webp" alt="Early screen test with compass, PowerBoost and 5-way joystick" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/sonde/meshtastic-node.webp" data-kind="img"><img src="img/sonde/meshtastic-node-thumb.webp" alt="Heltec Meshtastic node used to test LoRa messaging" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/sonde/bench-prototype.webp" data-kind="img"><img src="img/sonde/bench-prototype-thumb.webp" alt="Early jumper wiring on the bench" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Robotics · Electrical · 2026<span class="status">In progress</span></p>
-        <h3 class="p-title">TVC Rocket</h3>
+        <p class="p-meta lbl"><span class="p-num">01</span>Robotics · Electrical · CAD · 2026<span class="status">In progress</span></p>
+        <h3 class="p-title">Sonde</h3>
         <div class="p-copy">
-          <p>I'm building a model rocket that steers itself by tilting its motor. Step one was a flight computer that fits in the payload bay of an Estes Mayhem. It's an Arduino Nano with an accelerometer/gyro and a barometer, and it logs motion and altitude to a microSD card about 110 times a second. I'll use that data to check my simulator.</p>
-          <p>I soldered it onto two small perfboards cut to fit the 43.5 mm tube. The worst bug: it worked on USB but not on battery. A multimeter traced it to a loose battery wire.</p>
-          <p>Next: the first flight on a D12-5 motor, then a servo-driven motor mount. I'm tuning the control code in a Python simulator.</p>
+          <p>A handheld computer built around a Raspberry Pi Zero 2 W, a 2-inch screen, and a 5-way joystick with A and B buttons. A pixel-art cat named Vasya lives on the home screen.</p>
+          <p>Offline, it runs a small local model inside 512 MB of RAM; on Wi-Fi, it hands harder questions to Qwen on my Mac. It also forwards Claude Code permission prompts to the A and B buttons and sends off-grid LoRa messages over Meshtastic.</p>
+          <p>All six sensors and the LoRa radio are soldered straight to the Pi header inside a 3D-printed case. Next: finishing the Mac bridge and training my own local model.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Arduino</span><span class="tag">C++</span><span class="tag">I2C / SPI</span><span class="tag">Soldering</span></p>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">Python</span><span class="tag">LoRa</span><span class="tag">llama.cpp</span><span class="tag">SPI / I2C</span><span class="tag">3D printing</span></p>
+        <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/sonde" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
-
-    <!-- Hexapod -->
-    <article class="proj" data-cat="robotics">
+    <article class="proj" id="tvc-rocket" data-cat="robotics electrical">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/hexapod/standing.jpg" alt="Hexapod standing on the desk with the HuskyLens head" style="object-position: 50% 78%" loading="lazy"></button>
+        <button type="button" class="g-item p-lead" data-full="img/flight-computer/launch-pad.webp" data-kind="img"><img src="img/flight-computer/launch-pad.webp" alt="Vasya X on the launch pad before its first flight" style="object-position: 50% 56%" loading="lazy" decoding="async"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item" data-cap="VIDEO"><video src="img/hexapod/walking.mp4#t=0.5" muted playsinline preload="metadata" aria-label="Hexapod walking on a tripod gait"></video></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-1.jpeg" alt="Hexapod build, top view" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-2.jpeg" alt="Hexapod build, side view" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-3.jpeg" alt="Servo wiring to the driver board" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/hexapod/hex-4.jpeg" alt="Hexapod build, legs assembled" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="VIDEO" data-full="img/flight-computer/launch.mp4" data-kind="video"><img src="img/flight-computer/launch-poster.webp" alt="First test flight launch" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/flight-computer/boards.webp" data-kind="img"><img src="img/flight-computer/boards-thumb.webp" alt="The two finished flight computer boards" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/flight-computer/payload-bay.webp" data-kind="img"><img src="img/flight-computer/payload-bay-thumb.webp" alt="Flight computer in the payload bay of the Estes Mayhem" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/flight-computer/boards-2.webp" data-kind="img"><img src="img/flight-computer/boards-2-thumb.webp" alt="Both perfboards side by side" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/flight-computer/bench-wiring.webp" data-kind="img"><img src="img/flight-computer/bench-wiring-thumb.webp" alt="Bench wiring before soldering to perfboard" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="SIM" data-full="img/flight-computer/sim-trajectory.webp" data-kind="img"><img src="img/flight-computer/sim-trajectory-thumb.webp" alt="3D flight path and ground track from the Python simulator" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="SIM" data-full="img/flight-computer/sim-attitude.webp" data-kind="img"><img src="img/flight-computer/sim-attitude-thumb.webp" alt="PID tilt, gimbal angle and body rate plots" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Robotics · 2026<span class="status">In progress</span></p>
+        <p class="p-meta lbl"><span class="p-num">02</span>Robotics · Electrical · 2026<span class="status">In progress</span></p>
+        <h3 class="p-title">TVC Rocket</h3>
+        <div class="p-copy">
+          <p>A model rocket (Vasya X) that steers itself by tilting its motor. Step one was a flight computer that fits inside the 43.5 mm tube of an Estes Mayhem: an Arduino Nano, accelerometer/gyro, and barometer logging to a microSD card about 110 times a second.</p>
+          <p>I soldered it onto two cut-down perfboards—after a multimeter traced a USB-only power bug to a loose battery wire—and flew the first test launch. On the software side, I wrote a 3D Python simulator with wind, servo limits, and gain sweeps to tune the PID controller.</p>
+          <p>Next: checking the simulator against the flight log, then building the servo motor mount.</p>
+        </div>
+        <p class="p-tags lbl"><span class="tag">Arduino</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">PID</span><span class="tag">I2C / SPI</span><span class="tag">Soldering</span></p>
+        <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/tvc-sim" target="_blank" rel="noopener">Simulator <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+    <article class="proj" id="hexapod" data-cat="robotics">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead" data-full="img/hexapod/standing.webp" data-kind="img"><img src="img/hexapod/standing.webp" alt="Hexapod standing on the desk with the HuskyLens head" style="object-position: 50% 78%" loading="lazy" decoding="async"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item" data-cap="VIDEO" data-full="img/hexapod/walking.mp4" data-kind="video"><img src="img/hexapod/walking-poster.webp" alt="Hexapod walking on a tripod gait" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/hexapod/hex-1.webp" data-kind="img"><img src="img/hexapod/hex-1-thumb.webp" alt="Hexapod build, top view" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/hexapod/hex-2.webp" data-kind="img"><img src="img/hexapod/hex-2-thumb.webp" alt="Hexapod build, side view" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/hexapod/hex-3.webp" data-kind="img"><img src="img/hexapod/hex-3-thumb.webp" alt="Servo wiring to the driver board" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/hexapod/hex-4.webp" data-kind="img"><img src="img/hexapod/hex-4-thumb.webp" alt="Hexapod build, legs assembled" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl"><span class="p-num">03</span>Robotics · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">Hexapod</h3>
         <div class="p-copy">
           <p>A six-legged walking robot running on a Raspberry Pi 5. It's built on a Freenove kit, but I skipped the kit's example code and wrote everything myself in Python: the servo driver, calibration, leg math, walking gaits and face tracking.</p>
-          <p>I worked out the leg math by hand with trig, and it walks with two different gaits. A HuskyLens camera tells me apart from strangers, and the head turns to follow faces. For a while I thought the servos were dead. It turned out to be a bad battery pack putting out 2.7 V instead of 7–8 V.</p>
+          <p>I worked out the leg math by hand with trig, and it walks with two gaits. A HuskyLens camera tells me apart from strangers, and the head turns to follow faces. For a while I thought the servos were dead—it turned out to be a bad battery pack putting out 2.7 V instead of 7–8 V.</p>
           <p>Next: follow mode, voice commands and self-leveling.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Raspberry Pi 5</span><span class="tag">Python</span><span class="tag">Inverse kinematics</span><span class="tag">I2C</span><span class="tag">Computer vision</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/hexapod" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
-
-    <!-- Motion Tracking Spotlight -->
-    <article class="proj" data-cat="robotics electrical">
+    <article class="proj" id="spotlight" data-cat="robotics electrical cad">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/spotlight/housing.jpeg" alt="Finished spotlight: sensor ring, servo gimbal and lamp" loading="lazy"></button>
+        <button type="button" class="g-item p-lead fit-contain" data-full="img/spotlight/housing.webp" data-kind="img"><img src="img/spotlight/housing.webp" alt="Finished spotlight: wiring, PIR sensor ring, servo gimbal and lamp" loading="lazy" decoding="async"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/spotlight/electronics.jpeg" alt="Electronics and wiring inside the enclosure" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/spotlight/overview.jpeg" alt="Spotlight assembled on the bench" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/spotlight/top.jpg" alt="Top view showing the gimbal" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/spotlight/assembly-cad.jpg" alt="PIR sensor ring and gimbal" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="VIDEO"><video src="img/spotlight/demo.mp4#t=0.5" muted playsinline preload="metadata" aria-label="Spotlight tracking demo"></video></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-enclosure-cad.png" alt="PIR sensor enclosure with threaded dome cap" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/spotlight/pir-bracket-cad.png" alt="PIR sensor bracket model" loading="lazy"></button>
+          <button type="button" class="g-item" data-cap="VIDEO" data-full="img/spotlight/demo.mp4" data-kind="video"><img src="img/spotlight/demo-poster.webp" alt="Spotlight tracking demo" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/spotlight/electronics.webp" data-kind="img"><img src="img/spotlight/electronics-thumb.webp" alt="Electronics and wiring inside the enclosure" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/spotlight/overview.webp" data-kind="img"><img src="img/spotlight/overview-thumb.webp" alt="Spotlight assembled on the bench" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/spotlight/top.webp" data-kind="img"><img src="img/spotlight/top-thumb.webp" alt="Top view showing the gimbal" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/spotlight/assembly-cad.webp" data-kind="img"><img src="img/spotlight/assembly-cad-thumb.webp" alt="PIR sensor ring and gimbal" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/spotlight/pir-enclosure-cad.webp" data-kind="img"><img src="img/spotlight/pir-enclosure-cad-thumb.webp" alt="PIR sensor enclosure with threaded dome cap" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/spotlight/pir-bracket-cad.webp" data-kind="img"><img src="img/spotlight/pir-bracket-cad-thumb.webp" alt="PIR sensor bracket model" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Robotics · Electrical · 2025</p>
+        <p class="p-meta lbl"><span class="p-num">04</span>Robotics · Electrical · CAD · 2025</p>
         <h3 class="p-title">Motion Tracking Spotlight</h3>
         <div class="p-copy">
           <p>A ring of motion sensors watches almost every direction. When one goes off, a Raspberry Pi turns a lamp on a two-axis servo mount to point at it.</p>
-          <p>A separate servo driver board keeps the movement smooth, and a relay switches the lamp safely. I designed the enclosure and brackets in Fusion 360 and 3D printed them.</p>
+          <p>A separate servo driver board keeps the movement smooth, and a relay switches the lamp safely. I designed the housing and brackets in Fusion 360 and 3D printed them.</p>
           <p>Still working on: the sensors false-trigger when outdoor temperatures swing.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Raspberry Pi</span><span class="tag">Python</span><span class="tag">Servos</span><span class="tag">Fusion 360</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/motion-tracking-sentry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
-
-    <!-- Solar Sentry -->
-    <article class="proj" data-cat="electrical">
+    <article class="proj" id="solar-sentry" data-cat="electrical cad">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/solar/controller.jpg" alt="Charge controller wired in the enclosure" loading="lazy"></button>
+        <button type="button" class="g-item p-lead" data-full="img/solar/controller.webp" data-kind="img"><img src="img/solar/controller.webp" alt="Charge controller wired in the enclosure" style="object-position: 50% 45%" loading="lazy" decoding="async"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/solar/enclosure.jpg" alt="Weatherproof enclosure with printed vent" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/battery.jpg" alt="100Ah LiFePO4 battery with wiring" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/panels.jpg" alt="Three 100W panels" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/lights.jpg" alt="LED lights installed" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/street-after.jpg" alt="The street lit at night" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/enclosure-assembly-cad.png" alt="Enclosure cooling assembly" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/vent-housing-cad.png" alt="Dual-fan vent housing" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/vent-pipe-cad.png" alt="45 degree vent pipe" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/fan-bracket-cad.png" alt="Angled fan bracket" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/solar/controller-base-cad.png" alt="Raised controller base" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/solar/street-before.jpg" alt="The street before the lights" loading="lazy"></button>
+          <button type="button" class="g-item" data-full="img/solar/enclosure.webp" data-kind="img"><img src="img/solar/enclosure-thumb.webp" alt="Weatherproof enclosure with printed vent" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/solar/battery.webp" data-kind="img"><img src="img/solar/battery-thumb.webp" alt="100Ah LiFePO4 battery with wiring" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/solar/panels.webp" data-kind="img"><img src="img/solar/panels-thumb.webp" alt="Three 100W panels" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/solar/lights.webp" data-kind="img"><img src="img/solar/lights-thumb.webp" alt="LED lights installed" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/solar/street-after.webp" data-kind="img"><img src="img/solar/street-after-thumb.webp" alt="The street lit at night" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/solar/street-before.webp" data-kind="img"><img src="img/solar/street-before-thumb.webp" alt="The street before the lights" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/enclosure-assembly-cad.webp" data-kind="img"><img src="img/solar/enclosure-assembly-cad-thumb.webp" alt="Enclosure cooling assembly" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/vent-housing-cad.webp" data-kind="img"><img src="img/solar/vent-housing-cad-thumb.webp" alt="Dual-fan vent housing" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/vent-pipe-cad.webp" data-kind="img"><img src="img/solar/vent-pipe-cad-thumb.webp" alt="45 degree vent pipe" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/fan-bracket-cad.webp" data-kind="img"><img src="img/solar/fan-bracket-cad-thumb.webp" alt="Angled fan bracket" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/controller-base-cad.webp" data-kind="img"><img src="img/solar/controller-base-cad-thumb.webp" alt="Raised controller base" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Electrical · 2025</p>
+        <p class="p-meta lbl"><span class="p-num">05</span>Electrical · CAD · 2025</p>
         <h3 class="p-title">Solar Sentry</h3>
         <div class="p-copy">
-          <p>Solar street lights for a street with no power. Three 100W panels charge a 100Ah battery that runs three lights from dusk to dawn, plus a flood light that comes on with motion. The battery is full by 2 PM and can last about two and a half cloudy nights.</p>
-          <p>It cost about $620 in total. Running power out to the street would have cost over $2,000. The box sits in full sun, so I designed a fan vent that only turns on above 90°F, so it doesn't drain the battery it's cooling.</p>
+          <p>Solar street lights for a street with no power. Three 100W panels charge a 100Ah battery that runs three lights from dusk to dawn, plus a flood light that comes on with motion. The battery is full by 2 PM and lasts about two and a half cloudy nights.</p>
+          <p>It cost about $620 in total. Running power out to the street would have cost over $2,000. The box sits in full sun, so I designed a fan vent that only turns on above 90°F so it doesn't drain the battery it's cooling.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Solar</span><span class="tag">12V DC</span><span class="tag">LiFePO4</span><span class="tag">Fusion 360</span></p>
         <div class="p-links"><a class="btn lbl" href="https://docs.google.com/document/d/e/2PACX-1vSfy5GZDMHXy5edRup2MUSpb0m64ijIj2VoTAkH6L70IK3DSi_-fCkKyAo12rXHs16S7A8Qk8e4jiSx/pub" target="_blank" rel="noopener">Bill of materials <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
-
-    <!-- Duramax Fuel Leak Diverter -->
-    <article class="proj compact" data-cat="automotive">
+    <article class="proj compact" id="fuel-diverter" data-cat="automotive cad">
       <div class="p-media">
-        <button type="button" class="g-item p-lead" data-cap="CAD"><img src="img/fuel-diverter/render-cad.jpg" alt="Diverter render" loading="lazy"></button>
+        <button type="button" class="g-item p-lead" data-cap="CAD" data-full="img/fuel-diverter/render-cad.webp" data-kind="img"><img src="img/fuel-diverter/render-cad.webp" alt="Diverter render" loading="lazy" decoding="async"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/fuel-diverter/installed.jpeg" alt="Diverter installed on the truck" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/fuel-diverter/diverter-cad.png" alt="Diverter Fusion 360 model" loading="lazy"></button>
-          <button type="button" class="g-item"><img src="img/fuel-diverter/leak.jpeg" alt="Fill hose leak before the fix" loading="lazy"></button>
+          <button type="button" class="g-item" data-full="img/fuel-diverter/installed.webp" data-kind="img"><img src="img/fuel-diverter/installed-thumb.webp" alt="Diverter installed on the truck" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/fuel-diverter/diverter-cad.webp" data-kind="img"><img src="img/fuel-diverter/diverter-cad-thumb.webp" alt="Diverter Fusion 360 model" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/fuel-diverter/leak.webp" data-kind="img"><img src="img/fuel-diverter/leak-thumb.webp" alt="Fill hose leak before the fix" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">Automotive · 2025</p>
+        <p class="p-meta lbl"><span class="p-num">06</span>Automotive · CAD · 2025</p>
         <h3 class="p-title">Duramax Fuel Leak Diverter</h3>
         <div class="p-copy">
           <p>The 3.0L Duramax has a known leak at the fuel fill hose that drips diesel onto the suspension and wears it out early. GM acknowledged it but never made a fix part. I designed and printed a diverter that catches the drip and sends it past the suspension to the ground.</p>
@@ -412,51 +437,46 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
         <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">3D printing</span><span class="tag">Reverse engineering</span></p>
       </div>
     </article>
-
-    <!-- Smoke Bubble Wand (STEP file to come) -->
-    <article class="proj compact" data-cat="">
+    <article class="proj compact" id="smoke-wand" data-cat="cad">
       <div class="p-media">
-        <button type="button" class="g-item p-lead"><img src="img/smoke-wand/photo-1.jpg" alt="Printed smoke bubble wand parts" loading="lazy"></button>
+        <button type="button" class="g-item p-lead" data-full="img/smoke-wand/photo-1.webp" data-kind="img"><img src="img/smoke-wand/photo-1.webp" alt="Printed smoke bubble wand parts" loading="lazy" decoding="async"></button>
         <div class="p-thumbs">
-          <button type="button" class="g-item"><img src="img/smoke-wand/photo-2.jpg" alt="Printed parts, grip sleeve and button" loading="lazy"></button>
-          <button type="button" class="g-item" data-cap="CAD"><img src="img/smoke-wand/parts-cad.png" alt="Smoke bubble wand parts laid out" loading="lazy"></button>
+          <button type="button" class="g-item" data-full="img/smoke-wand/photo-2.webp" data-kind="img"><img src="img/smoke-wand/photo-2-thumb.webp" alt="Printed parts, grip sleeve and button" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/smoke-wand/parts-cad.webp" data-kind="img"><img src="img/smoke-wand/parts-cad-thumb.webp" alt="Smoke bubble wand parts laid out" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl">2026</p>
+        <p class="p-meta lbl"><span class="p-num">07</span>CAD · 3D Printing · 2026</p>
         <h3 class="p-title">Smoke Bubble Wand</h3>
         <div class="p-copy">
-          <p>A handheld wand that makes smoke-filled bubbles, designed for a bubble artist. The parts screw together, so it comes apart for cleaning and refilling.</p>
+          <p>A handheld wand that makes smoke-filled bubbles, designed for a bubble artist. The parts screw together so it comes apart for cleaning and refilling.</p>
         </div>
         <p class="p-tags lbl"><span class="tag">Fusion 360</span><span class="tag">3D printing</span></p>
       </div>
     </article>
-
   </div>
-
 </section>
 
-<!-- ───────── SKILLS ───────── -->
 <section class="block" id="skills">
   <div class="s-head"><h2 class="s-title">Skills</h2></div>
   <dl class="skills">
-    <div><dt class="lbl">CAD</dt><dd>Fusion 360, 3D printing</dd></div>
-    <div><dt class="lbl">Electronics</dt><dd>Raspberry Pi, Arduino, soldering, sensors and servos</dd></div>
+    <div><dt class="lbl">CAD</dt><dd>Fusion 360, 3D printing, reverse engineering</dd></div>
+    <div><dt class="lbl">Electronics</dt><dd>Raspberry Pi, Arduino, soldering, I2C / SPI, LoRa, sensors and servos</dd></div>
+    <div><dt class="lbl">Control</dt><dd>Inverse kinematics, PID simulation, computer vision</dd></div>
     <div><dt class="lbl">Power</dt><dd>12V DC and solar systems, LiFePO4 batteries</dd></div>
     <div><dt class="lbl">Software</dt><dd>Python, C++, Linux, Git</dd></div>
   </dl>
 </section>
 
-<!-- ───────── ABOUT ───────── -->
 <section class="block" id="about">
   <div class="s-head"><h2 class="s-title">About</h2></div>
   <div class="about">
     <div class="about-bio">
-      <p>General Engineering at Texas A&amp;M. Mostly cars, robots and electronics. Did FTC and VEX robotics in school, and taught kids Russian, math and computer science online as a volunteer.</p>
+      <p>General Engineering at Texas A&amp;M. Mostly cars, robots, rockets and electronics. Did FTC and VEX robotics in school, and taught kids Russian, math and computer science online as a volunteer.</p>
       <p>Outside of engineering: skiing and aquascaping.</p>
     </div>
     <dl class="specs">
-      <div><dt class="lbl">School</dt><dd>Texas A&amp;M University</dd></div>
+      <div><dt class="lbl">School</dt><dd>Texas A&M University</dd></div>
       <div><dt class="lbl">Major</dt><dd>General Engineering</dd></div>
       <div><dt class="lbl">Class</dt><dd>2030</dd></div>
       <div><dt class="lbl">Based</dt><dd>College Station, TX</dd></div>
@@ -465,7 +485,6 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
   </div>
 </section>
 
-<!-- ───────── CONTACT ───────── -->
 <section class="block" id="contact">
   <div class="s-head"><h2 class="s-title">Contact</h2></div>
   <dl class="specs contact">
@@ -474,21 +493,18 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     <div><dt class="lbl">GitHub</dt><dd><a href="https://github.com/sofialobynicheva" target="_blank" rel="noopener">sofialobynicheva</a></dd></div>
   </dl>
 </section>
-
 </main>
 
-<!-- ───────── FOOTER ───────── -->
 <footer>
   <div class="wrap lbl">
     <span>© 2026 Sofia Lobynicheva</span>
-    <span class="f-links"><a href="#top">Top <span aria-hidden="true">↑</span></a></span>
+    <a href="#top">Top ↑</a>
   </div>
 </footer>
-
-<!-- ───────── PHOTO VIEWER ───────── -->
 <dialog id="lb" aria-label="Photo viewer">
-  <div class="lb-bar lbl"><span class="lb-count" id="lbCount"></span><span id="lbCap"></span></div>
+  <div class="lb-bar lbl"><span class="lb-count" id="lbCount"></span><span class="lb-badge" id="lbBadge" hidden></span></div>
   <div class="lb-stage" id="lbStage"></div>
+  <p class="lb-cap" id="lbCap"></p>
   <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
   </button>
@@ -499,182 +515,174 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: calc(2rem + env(safe-area-in
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
   </button>
 </dialog>
-
 <script>
-/* ── NAV: solid once you scroll past the top ── */
-(function () {
-  var nav = document.getElementById('nav');
-  function onScroll() { nav.classList.toggle('solid', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+(() => {
+  const nav = document.getElementById('nav');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('solid', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-35% 0px -55% 0px' });
+    secs.forEach(s => io.observe(s));
+  }
 })();
 
-/* ── FILTERS + image left/right alternation ── */
-(function () {
-  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  var buttons = all('.filters button');
-  var projects = all('#list .proj');
-
-  function matches(el, f) { return f === 'all' || el.getAttribute('data-cat').split(' ').indexOf(f) !== -1; }
-
-  function apply(f) {
-    var n = 0;
-    projects.forEach(function (p) {
-      p.hidden = !matches(p, f);
-      if (p.hidden) return;
+(() => {
+  const buttons = Array.from(document.querySelectorAll('.filters button'));
+  const projects = Array.from(document.querySelectorAll('#list .proj'));
+  const live = document.getElementById('filterStatus');
+  const flipAlt = true;
+  const matches = (el, f) => f === 'all' || (el.getAttribute('data-cat') || '').split(' ').includes(f);
+  function apply(f, push) {
+    let n = 0;
+    projects.forEach(p => {
+      const show = matches(p, f);
+      p.hidden = !show;
+      if (!show) return;
       p.classList.toggle('is-first', n === 0);
-      p.classList.toggle('flip', n % 2 === 1);
+      if (flipAlt) p.classList.toggle('flip', n % 2 === 1);
       n++;
     });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === f)));
+    if (live) live.textContent = `Showing ${n} ${n === 1 ? 'project' : 'projects'}`;
+    if (push && history.replaceState) {
+      const u = new URL(location.href);
+      if (f === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', f);
+      history.replaceState(null, '', u);
+    }
   }
-
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      apply(b.getAttribute('data-filter'));
-    });
-  });
-  apply('all');
+  buttons.forEach(b => b.addEventListener('click', () => apply(b.getAttribute('data-filter'), true)));
+  const q = new URLSearchParams(location.search).get('cat');
+  apply(buttons.some(b => b.getAttribute('data-filter') === q) ? q : 'all', false);
 })();
 
-/* ── PHOTO VIEWER: click any photo to enlarge, arrows to page through that project ── */
-(function () {
-  var html  = document.documentElement;
-  var lb    = document.getElementById('lb');
-  var stage = document.getElementById('lbStage');
-  var count = document.getElementById('lbCount');
-  var cap   = document.getElementById('lbCap');
-  var items = [], idx = 0;
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
+(() => {
+  const htmlEl = document.documentElement, lb = document.getElementById('lb');
+  const stage = document.getElementById('lbStage'), count = document.getElementById('lbCount');
+  const badge = document.getElementById('lbBadge'), cap = document.getElementById('lbCap');
+  let items = [], idx = 0;
+  const pad = n => (n < 10 ? '0' : '') + n;
+  function preload(i) {
+    if (items.length < 2) return;
+    const it = items[(i + items.length) % items.length];
+    if (it.getAttribute('data-kind') === 'img') { const im = new Image(); im.src = it.getAttribute('data-full'); }
+  }
   function show(i) {
     idx = (i + items.length) % items.length;
-    var src = items[idx].querySelector('img, video');
-    var el;
-    if (src.tagName === 'VIDEO') {
+    const it = items[idx], img = it.querySelector('img'), kind = it.getAttribute('data-kind');
+    let el;
+    if (kind === 'video') {
       el = document.createElement('video');
-      el.src = src.getAttribute('src').split('#')[0];
-      el.muted = true; el.loop = true; el.autoplay = true; el.controls = true;
-      el.setAttribute('playsinline', '');
+      el.src = it.getAttribute('data-full'); el.poster = img ? img.getAttribute('src') : '';
+      el.loop = true; el.autoplay = true; el.controls = true; el.muted = true; el.setAttribute('playsinline', '');
     } else {
       el = document.createElement('img');
-      el.src = src.getAttribute('src');
-      el.alt = src.alt;
+      el.src = it.getAttribute('data-full'); el.alt = img ? img.alt : '';
     }
-    stage.innerHTML = '';
-    stage.appendChild(el);
-    if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
-    count.textContent = pad(idx + 1) + ' / ' + pad(items.length);
-    cap.textContent = items[idx].getAttribute('data-cap') || '';
+    stage.innerHTML = ''; stage.appendChild(el);
+    if (el.play) { const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+    count.textContent = `${pad(idx + 1)} / ${pad(items.length)}`;
+    const tag = it.getAttribute('data-cap') || '';
+    badge.textContent = tag; badge.hidden = !tag;
+    cap.textContent = img ? img.alt : '';
+    preload(idx + 1); preload(idx - 1);
   }
-
-  Array.prototype.forEach.call(document.querySelectorAll('.proj'), function (proj) {
-    var group = Array.prototype.slice.call(proj.querySelectorAll('.g-item'));
-    var title = proj.querySelector('.p-title').textContent;
-    group.forEach(function (g, i) {
-      var m = g.querySelector('img, video');
-      g.setAttribute('aria-label', 'Enlarge: ' + (m.getAttribute('alt') || m.getAttribute('aria-label') || title));
-      g.addEventListener('click', function () {
-        items = group;
-        lb.classList.toggle('single', group.length < 2);
+  document.querySelectorAll('.proj').forEach(proj => {
+    const group = Array.from(proj.querySelectorAll('.g-item'));
+    const title = proj.querySelector('.p-title').textContent;
+    group.forEach((g, i) => {
+      const m = g.querySelector('img');
+      g.setAttribute('aria-label', 'Enlarge: ' + ((m && m.alt) || title));
+      g.addEventListener('click', () => {
+        items = group; lb.classList.toggle('single', group.length < 2);
         lb.setAttribute('aria-label', title + ' photos');
-        html.classList.add('lb-open');
-        lb.showModal();
-        show(i);
+        htmlEl.classList.add('lb-open'); lb.showModal(); show(i);
       });
     });
   });
-
-  document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
-  document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
-  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) lb.close(); });
-  lb.addEventListener('keydown', function (e) {
-    if (items.length < 2) return;
-    if (e.key === 'ArrowLeft')  show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
-  });
-  var tx = null, ty = 0;
-  lb.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
-  lb.addEventListener('touchend', function (e) {
+  document.getElementById('lbPrev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === stage) lb.close(); });
+  lb.addEventListener('keydown', e => { if (items.length < 2) return; if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  let tx = null, ty = 0;
+  lb.addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+  lb.addEventListener('touchend', e => {
     if (tx === null || items.length < 2) return;
-    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    tx = null;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
   });
-  lb.addEventListener('close', function () { html.classList.remove('lb-open'); stage.innerHTML = ''; });
+  lb.addEventListener('close', () => { htmlEl.classList.remove('lb-open'); stage.innerHTML = ''; });
 })();
-</script>
 
-<!-- ── HERO MODEL ──
-     Monochrome wireframe of the hexapod (HuskyLens head), drawn on the canvas.
-     Edges come from the Fusion 360 assembly and live in model/hexapod-wire.json. -->
-<script>
 (() => {
-  const cv = document.getElementById('viewport');
-  const ctx = cv.getContext('2d');
+  const cv = document.getElementById('viewport'); if (!cv) return;
+  const ctx = cv.getContext('2d'), hint = document.getElementById('dragHint');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // hexapod wireframe, exported from the Fusion 360 model (model/hexapod-wire.json)
-  // flat ints: x1,y1,z1,x2,y2,z2,kind per segment, y pointing down, divided by `scale`
-  let segs = [];
+  let segData = null;
   fetch('model/hexapod-wire.json').then(r => r.json()).then(d => {
-    const k = 1 / d.scale, s = d.segs, out = [];
-    for (let i = 0; i < s.length; i += 7) out.push([s[i]*k, s[i+1]*k, s[i+2]*k, s[i+3]*k, s[i+4]*k, s[i+5]*k, s[i+6]]);
-    segs = out;
-    if (reduce) draw();
+    const k = 1 / d.scale, s = d.segs;
+    segData = new Float32Array(s.length);
+    for (let i = 0; i < s.length; i += 7) {
+      segData[i]=s[i]*k; segData[i+1]=s[i+1]*k; segData[i+2]=s[i+2]*k;
+      segData[i+3]=s[i+3]*k; segData[i+4]=s[i+4]*k; segData[i+5]=s[i+5]*k; segData[i+6]=s[i+6];
+    }
+    draw();
   }).catch(() => {});
-
-  let yaw = -0.6, pitch = 0.55, vy = reduce ? 0 : 0.0018, drag = null;
-  let W, H, dpr, cx, cy, S;
+  let yaw = -0.6, pitch = 0.55, drag = null, W = 0, H = 0, dpr = 1, cx = 0, cy = 0, S = 100, inView = true, raf = 0, last = 0;
+  const RAD = reduce ? 0 : 0.11, BUCKETS = 12, AMAX = 0.82;
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2);
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
-    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    cv.width = Math.max(1, Math.round(W*dpr)); cv.height = Math.max(1, Math.round(H*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
     const narrow = W < 760;
-    cx = narrow ? W*.5 : W*.7; cy = narrow ? H*.3 : H*.4;
-    S = Math.min(narrow ? W*.29 : W*.18, H*.27);
-    if (reduce) draw();
+    cx = narrow ? W*.5 : W*0.7; cy = narrow ? H*.34 : H*0.42;
+    S = Math.min(narrow ? W*.29 : W*0.18, H*.28);
+    draw();
   };
-  const proj = (x,y,z) => {
-    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    let X = x*cyw + z*syw, Z = -x*syw + z*cyw;
-    let Y = y*cp - Z*sp; Z = y*sp + Z*cp;
-    const f = 4.2 / (4.2 + Z);
-    return [cx + X*S*f, cy + Y*S*f, Z];
-  };
-  // segments are bucketed by opacity so the whole model strokes in a few calls
-  const BUCKETS = 12, AMAX = .75;
   function draw() {
-    ctx.clearRect(0,0,W,H);
+    ctx.clearRect(0,0,W,H); if (!segData) return;
     ctx.lineWidth = 1;
+    const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const paths = Array.from({length: BUCKETS}, () => new Path2D());
-    for (const s of segs) {
-      const a = proj(s[0],s[1],s[2]), b = proj(s[3],s[4],s[5]);
-      const d = (a[2] + b[2]) / 2;
-      const al = Math.max(.08, Math.min(AMAX, .45 - d*.38)) * (s[6] ? .6 : 1);
+    for (let i = 0; i < segData.length; i += 7) {
+      let x=segData[i], y=segData[i+1], z=segData[i+2];
+      let X1=x*cyw+z*syw, Z1=-x*syw+z*cyw, Y1=y*cp-Z1*sp; Z1=y*sp+Z1*cp; let f1=4.2/(4.2+Z1);
+      const ax=cx+X1*S*f1, ay=cy+Y1*S*f1;
+      x=segData[i+3]; y=segData[i+4]; z=segData[i+5];
+      let X2=x*cyw+z*syw, Z2=-x*syw+z*cyw, Y2=y*cp-Z2*sp; Z2=y*sp+Z2*cp; let f2=4.2/(4.2+Z2);
+      const bx=cx+X2*S*f2, by=cy+Y2*S*f2;
+      const al = Math.max(.08, Math.min(AMAX, .45 - (Z1+Z2)*.19)) * (segData[i+6] ? .6 : 1);
       const p = paths[Math.round(al / AMAX * (BUCKETS - 1))];
-      p.moveTo(a[0],a[1]); p.lineTo(b[0],b[1]);
+      p.moveTo(ax,ay); p.lineTo(bx,by);
     }
     for (let i = 1; i < BUCKETS; i++) {
-      ctx.strokeStyle = `rgba(242,242,242,${(i / (BUCKETS - 1) * AMAX).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(242,238,238,${(i/(BUCKETS-1)*AMAX).toFixed(3)})`;
       ctx.stroke(paths[i]);
     }
   }
-  function loop() { if (!drag) yaw += vy; draw(); requestAnimationFrame(loop); }
-
-  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => {
-    if (!drag) return;
-    yaw = drag[2] + (e.clientX - drag[0]) * .008;
-    pitch = Math.max(-1.3, Math.min(1.3, drag[3] + (e.clientY - drag[1]) * .008));
-    if (reduce) draw();
-  });
+  function frame(ts) {
+    raf = 0; if (!inView || document.hidden || reduce) return;
+    if (last && !drag) yaw += RAD * Math.min((ts - last)/1000, .05);
+    last = ts; draw(); raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf && !reduce && inView && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { inView = e[0].isIntersecting; inView ? start() : stop(); }, { threshold: .02 }).observe(document.querySelector('#top') || cv);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); if (hint) hint.classList.add('hidden'); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2]+(e.clientX-drag[0])*.008; pitch = Math.max(-1.3, Math.min(1.3, drag[3]+(e.clientY-drag[1])*.008)); if (reduce || !raf) draw(); });
   const end = () => { drag = null; };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  addEventListener('resize', size);
-  size();
-  reduce ? draw() : loop();
+  addEventListener('resize', size); size(); start();
 })();
 </script>
 </body>
