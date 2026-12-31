@@ -311,10 +311,10 @@ body { font-size: 13px; line-height: 1.78; }
         <h3 class="p-title">Sonde</h3>
         <div class="p-copy">
           <p>A handheld computer built around a Raspberry Pi Zero 2 W, a 2-inch screen, and a 5-way joystick with A and B buttons. A pixel-art cat named Vasya lives on the home screen.</p>
-          <p>Offline, it runs a small local model inside 512 MB of RAM; on Wi-Fi, it hands harder questions to Qwen on my Mac. It also forwards Claude Code permission prompts to the A and B buttons and sends off-grid LoRa messages over Meshtastic.</p>
-          <p>All six sensors and the LoRa radio are soldered straight to the Pi header inside a 3D-printed case. Next: finishing the Mac bridge and training my own local model.</p>
+          <p>Over Wi-Fi, it sends questions to Qwen running on my Mac. It also forwards Claude Code permission prompts to the A and B buttons.</p>
+          <p>The sensors and LoRa radio are soldered in by hand inside a 3D-printed case. Next: off-grid LoRa messaging and training a small model that runs offline in 512 MB of RAM.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">Python</span><span class="tag">LoRa</span><span class="tag">llama.cpp</span><span class="tag">SPI / I2C</span><span class="tag">3D printing</span></p>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">Python</span><span class="tag">LoRa</span><span class="tag">SPI / I2C</span><span class="tag">3D printing</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/sonde" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
     </article>
@@ -345,7 +345,7 @@ body { font-size: 13px; line-height: 1.78; }
     </article>
     <article class="proj" id="hexapod" data-cat="robotics">
       <div class="p-media">
-        <button type="button" class="g-item p-lead" data-full="img/hexapod/standing.webp" data-kind="img"><img src="img/hexapod/standing.webp" alt="Hexapod standing on the desk with the HuskyLens head" style="object-position: 50% 78%" loading="lazy" decoding="async"></button>
+        <button type="button" class="g-item p-lead" data-full="img/hexapod/standing.webp" data-kind="img"><img src="img/hexapod/standing.webp" alt="Hexapod standing on the desk with the HuskyLens head" style="object-position: 50% 47%" loading="lazy" decoding="async"></button>
         <div class="p-thumbs">
           <button type="button" class="g-item" data-cap="VIDEO" data-full="img/hexapod/walking.mp4" data-kind="video"><img src="img/hexapod/walking-poster.webp" alt="Hexapod walking on a tripod gait" loading="lazy" decoding="async"></button>
           <button type="button" class="g-item" data-full="img/hexapod/hex-1.webp" data-kind="img"><img src="img/hexapod/hex-1-thumb.webp" alt="Hexapod build, top view" loading="lazy" decoding="async"></button>
@@ -358,7 +358,7 @@ body { font-size: 13px; line-height: 1.78; }
         <p class="p-meta lbl"><span class="p-num">03</span>Robotics · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">Hexapod</h3>
         <div class="p-copy">
-          <p>A six-legged walking robot running on a Raspberry Pi 5. It's built on a Freenove kit, but I skipped the kit's example code and wrote everything myself in Python: the servo driver, calibration, leg math, walking gaits and face tracking.</p>
+          <p>A six-legged walking robot running on a Raspberry Pi 5. It's built on a Freenove kit, but I skipped the kit's example code and wrote my own control code in Python: the servo driver, calibration, leg math, walking gaits and face tracking. The camera connection uses DFRobot's HuskyLens library.</p>
           <p>I worked out the leg math by hand with trig, and it walks with two gaits. A HuskyLens camera tells me apart from strangers, and the head turns to follow faces. For a while I thought the servos were dead—it turned out to be a bad battery pack putting out 2.7 V instead of 7–8 V.</p>
           <p>Next: follow mode, voice commands and self-leveling.</p>
         </div>
@@ -401,11 +401,11 @@ body { font-size: 13px; line-height: 1.78; }
           <button type="button" class="g-item" data-full="img/solar/lights.webp" data-kind="img"><img src="img/solar/lights-thumb.webp" alt="LED lights installed" loading="lazy" decoding="async"></button>
           <button type="button" class="g-item" data-full="img/solar/street-after.webp" data-kind="img"><img src="img/solar/street-after-thumb.webp" alt="The street lit at night" loading="lazy" decoding="async"></button>
           <button type="button" class="g-item" data-full="img/solar/street-before.webp" data-kind="img"><img src="img/solar/street-before-thumb.webp" alt="The street before the lights" loading="lazy" decoding="async"></button>
-          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/enclosure-assembly-cad.webp" data-kind="img"><img src="img/solar/enclosure-assembly-cad-thumb.webp" alt="Enclosure cooling assembly" loading="lazy" decoding="async"></button>
-          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/vent-housing-cad.webp" data-kind="img"><img src="img/solar/vent-housing-cad-thumb.webp" alt="Dual-fan vent housing" loading="lazy" decoding="async"></button>
-          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/vent-pipe-cad.webp" data-kind="img"><img src="img/solar/vent-pipe-cad-thumb.webp" alt="45 degree vent pipe" loading="lazy" decoding="async"></button>
-          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/fan-bracket-cad.webp" data-kind="img"><img src="img/solar/fan-bracket-cad-thumb.webp" alt="Angled fan bracket" loading="lazy" decoding="async"></button>
-          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/controller-base-cad.webp" data-kind="img"><img src="img/solar/controller-base-cad-thumb.webp" alt="Raised controller base" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/enclosure-assembly-cad.webp" data-kind="img"><img src="img/solar/enclosure-assembly-cad-thumb.webp" alt="Motion sensor box parts" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/vent-housing-cad.webp" data-kind="img"><img src="img/solar/vent-housing-cad-thumb.webp" alt="Raised controller base" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/vent-pipe-cad.webp" data-kind="img"><img src="img/solar/vent-pipe-cad-thumb.webp" alt="Angled fan bracket" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/fan-bracket-cad.webp" data-kind="img"><img src="img/solar/fan-bracket-cad-thumb.webp" alt="45 degree vent pipe" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-cap="CAD" data-full="img/solar/controller-base-cad.webp" data-kind="img"><img src="img/solar/controller-base-cad-thumb.webp" alt="Dual-fan vent housing" loading="lazy" decoding="async"></button>
         </div>
       </div>
       <div class="p-body">
