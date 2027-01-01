@@ -285,16 +285,17 @@ body { font-size: 13px; line-height: 1.78; }
   <div class="s-head">
     <h2 class="s-title">Projects</h2>
     <div class="filters lbl" role="group" aria-label="Filter projects">
-      <button type="button" data-filter="all" aria-pressed="true">All <span class="f-cnt">(7)</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="f-cnt">(9)</span></button>
       <button type="button" data-filter="robotics" aria-pressed="false">Robotics <span class="f-cnt">(4)</span></button>
       <button type="button" data-filter="electrical" aria-pressed="false">Electrical <span class="f-cnt">(4)</span></button>
+      <button type="button" data-filter="software" aria-pressed="false">Software <span class="f-cnt">(3)</span></button>
       <button type="button" data-filter="cad" aria-pressed="false">CAD <span class="f-cnt">(5)</span></button>
       <button type="button" data-filter="automotive" aria-pressed="false">Automotive <span class="f-cnt">(1)</span></button>
     </div>
   </div>
   <p class="sr-only" id="filterStatus" aria-live="polite"></p>
   <div id="list">
-    <article class="proj" id="sonde" data-cat="robotics electrical cad">
+    <article class="proj" id="sonde" data-cat="robotics electrical cad software">
       <div class="p-media">
         <button type="button" class="g-item p-lead" data-full="img/sonde/creature-hud.webp" data-kind="img"><img src="img/sonde/creature-hud.webp" alt="2-inch ST7789 screen running the Vasya pixel-art home screen" style="object-position: 50% 34%" fetchpriority="high" decoding="async"></button>
         <div class="p-thumbs">
@@ -307,15 +308,56 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">01</span>Robotics · Electrical · CAD · 2026<span class="status">In progress</span></p>
+        <p class="p-meta lbl"><span class="p-num">01</span>Robotics · Electrical · CAD · Software · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">Sonde</h3>
         <div class="p-copy">
           <p>A handheld computer built around a Raspberry Pi Zero 2 W, a 2-inch screen, and a 5-way joystick with A and B buttons. A pixel-art cat named Vasya lives on the home screen.</p>
-          <p>Over Wi-Fi, it sends questions to Qwen running on my Mac. It also forwards Claude Code permission prompts to the A and B buttons.</p>
-          <p>The sensors and LoRa radio are soldered in by hand inside a 3D-printed case. Next: off-grid LoRa messaging and training a small model that runs offline in 512 MB of RAM.</p>
+          <p>Over Wi-Fi, it routes questions to Qwen running on my Mac and forwards live Claude Code permission prompts to the A and B buttons. Offline, it runs a small GGUF model locally inside 512 MB of RAM and boots straight into the UI as a systemd service.</p>
+          <p>The sensors and LoRa radio are soldered in by hand inside a 3D-printed case. Next: low-battery safe shutdown, training my own local model, and off-grid LoRa messaging.</p>
         </div>
-        <p class="p-tags lbl"><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">Python</span><span class="tag">LoRa</span><span class="tag">SPI / I2C</span><span class="tag">3D printing</span></p>
+        <p class="p-tags lbl"><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">Python</span><span class="tag">llama.cpp</span><span class="tag">LoRa</span><span class="tag">SPI / I2C</span><span class="tag">3D printing</span></p>
         <div class="p-links"><a class="btn lbl" href="https://github.com/sofialobynicheva/sonde" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+    <article class="proj" id="terrarium" data-cat="software">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead fit-contain" data-full="img/terrarium/observatory-panels.webp" data-kind="img"><img src="img/terrarium/observatory-panels.webp" alt="Terrarium Observatory showing the live Debian VM desktop, thoughts, story timeline, and talk panel" decoding="async"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item" data-full="img/terrarium/tank-live.webp" data-kind="img"><img src="img/terrarium/tank-live-thumb.webp" alt="Always-on macOS Tank window mirroring the resident's desktop live" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/terrarium/observatory-desktop.webp" data-kind="img"><img src="img/terrarium/observatory-desktop-thumb.webp" alt="Full-screen Observatory view with live VM screen and timeline scrubber" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/terrarium/observatory-inside.webp" data-kind="img"><img src="img/terrarium/observatory-inside-thumb.webp" alt="Story and Inside panels showing projects, beliefs, and time-scrubbing" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/terrarium/phone-views.webp" data-kind="img"><img src="img/terrarium/phone-views-thumb.webp" alt="Mobile Observatory views: live screen, thoughts, timeline scrubber, menu, and talk" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/terrarium/tank-message.webp" data-kind="img"><img src="img/terrarium/tank-message-thumb.webp" alt="Tank window displaying a message from the resident" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl"><span class="p-num">02</span>Software · 2026<span class="status">In progress</span></p>
+        <h3 class="p-title">Terrarium</h3>
+        <div class="p-copy">
+          <p>An autonomous AI resident living inside a sandboxed Debian Linux virtual machine on my Mac. I built it because I'm curious about how it behaves when left to itself: watching its actions, thoughts, and choices over time, and seeing how it responds to the media, files, and information I put in its world.</p>
+          <p>A big part of the build has been comparing different local models as its brain. Qwen 3.5 9B could use the computer and see pictures, but waited for instructions. A filtered base model with AI writing stripped out sounded poetic and strange, but invented a body and wars and couldn't use tools. I'm currently running MIMESIS-9B in its own llama.cpp server. Because it shares my Mac's memory with Sonde's Qwen server in Ollama, the resident is built to unload its model and wait whenever Sonde needs memory. MIMESIS acts on its own, writes stories, and replies to me, though it tends to circle back to favorite topics.</p>
+          <p>Across test lives, an empty computer only led to dull technical chores, while dropping a few texts into its folder got it writing stories. The biggest lesson so far is that what you put in its world matters more than how you word its instructions. Everything runs behind Mac-side network and sandbox walls with an external log, watched through an always-on macOS window ("the tank") and a desktop and iPhone Observatory web app.</p>
+        </div>
+        <p class="p-tags lbl"><span class="tag">Python</span><span class="tag">QEMU</span><span class="tag">Swift</span><span class="tag">llama.cpp</span><span class="tag">SQLite</span><span class="tag">Tailscale</span></p>
+      </div>
+    </article>
+    <article class="proj" id="swarm" data-cat="software">
+      <div class="p-media">
+        <button type="button" class="g-item p-lead fit-contain" data-full="img/swarm/overview.webp" data-kind="img"><img src="img/swarm/overview.webp" alt="Swarm iPhone PWA showing the pixel-art alert screen and live Agents list" decoding="async"></button>
+        <div class="p-thumbs">
+          <button type="button" class="g-item" data-full="img/swarm/alert-screen.webp" data-kind="img"><img src="img/swarm/alert-screen-thumb.webp" alt="Waiting alert screen with pixel-art Claude and Antigravity holding hands" loading="lazy" decoding="async"></button>
+          <button type="button" class="g-item" data-full="img/swarm/agents-screen.webp" data-kind="img"><img src="img/swarm/agents-screen-thumb.webp" alt="Live agents screen grouped by project with status indicators" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+      <div class="p-body">
+        <p class="p-meta lbl"><span class="p-num">03</span>Software · 2026</p>
+        <h3 class="p-title">Swarm</h3>
+        <div class="p-copy">
+          <p>An iPhone web app and Mac companion server for monitoring and answering live Claude Code and Antigravity CLI sessions from my phone. Push notifications are encrypted end-to-end with RFC 8291 Web Push so the push service never sees what's inside.</p>
+          <p>Over Tailscale, the app lists every running agent, streams conversations and git diffs, lets me send replies or photos into tmux panes, and handles permission prompts with strict guardrails: never typing over a prompt, never allowing shell or slash commands, and never offering "always allow."</p>
+          <p>For multi-agent setups, it supports CEO-gated team notifications using tmux pane roles so worker agents check in with their coordinator before waking my phone.</p>
+        </div>
+        <p class="p-tags lbl"><span class="tag">Python</span><span class="tag">Web Push (RFC 8291)</span><span class="tag">PWA</span><span class="tag">tmux</span><span class="tag">Tailscale</span><span class="tag">JavaScript</span></p>
       </div>
     </article>
     <article class="proj" id="tvc-rocket" data-cat="robotics electrical">
@@ -332,7 +374,7 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">02</span>Robotics · Electrical · 2026<span class="status">In progress</span></p>
+        <p class="p-meta lbl"><span class="p-num">04</span>Robotics · Electrical · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">TVC Rocket</h3>
         <div class="p-copy">
           <p>A model rocket (Vasya X) that steers itself by tilting its motor. Step one was a flight computer that fits inside the 43.5 mm tube of an Estes Mayhem: an Arduino Nano, accelerometer/gyro, and barometer logging to a microSD card about 110 times a second.</p>
@@ -355,7 +397,7 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">03</span>Robotics · 2026<span class="status">In progress</span></p>
+        <p class="p-meta lbl"><span class="p-num">05</span>Robotics · 2026<span class="status">In progress</span></p>
         <h3 class="p-title">Hexapod</h3>
         <div class="p-copy">
           <p>A six-legged walking robot running on a Raspberry Pi 5. It's built on a Freenove kit, but I skipped the kit's example code and wrote my own control code in Python: the servo driver, calibration, leg math, walking gaits and face tracking. The camera connection uses DFRobot's HuskyLens library.</p>
@@ -380,7 +422,7 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">04</span>Robotics · Electrical · CAD · 2025</p>
+        <p class="p-meta lbl"><span class="p-num">06</span>Robotics · Electrical · CAD · 2025</p>
         <h3 class="p-title">Motion Tracking Spotlight</h3>
         <div class="p-copy">
           <p>A ring of motion sensors watches almost every direction. When one goes off, a Raspberry Pi turns a lamp on a two-axis servo mount to point at it.</p>
@@ -409,7 +451,7 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">05</span>Electrical · CAD · 2025</p>
+        <p class="p-meta lbl"><span class="p-num">07</span>Electrical · CAD · 2025</p>
         <h3 class="p-title">Solar Sentry</h3>
         <div class="p-copy">
           <p>Solar street lights for a street with no power. Three 100W panels charge a 100Ah battery that runs three lights from dusk to dawn, plus a flood light that comes on with motion. The battery is full by 2 PM and lasts about two and a half cloudy nights.</p>
@@ -429,7 +471,7 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">06</span>Automotive · CAD · 2025</p>
+        <p class="p-meta lbl"><span class="p-num">08</span>Automotive · CAD · 2025</p>
         <h3 class="p-title">Duramax Fuel Leak Diverter</h3>
         <div class="p-copy">
           <p>The 3.0L Duramax has a known leak at the fuel fill hose that drips diesel onto the suspension and wears it out early. GM acknowledged it but never made a fix part. I designed and printed a diverter that catches the drip and sends it past the suspension to the ground.</p>
@@ -446,7 +488,7 @@ body { font-size: 13px; line-height: 1.78; }
         </div>
       </div>
       <div class="p-body">
-        <p class="p-meta lbl"><span class="p-num">07</span>CAD · 3D Printing · 2026</p>
+        <p class="p-meta lbl"><span class="p-num">09</span>CAD · 3D Printing · 2026</p>
         <h3 class="p-title">Smoke Bubble Wand</h3>
         <div class="p-copy">
           <p>A handheld wand that makes smoke-filled bubbles, designed for a bubble artist. The parts screw together so it comes apart for cleaning and refilling.</p>
